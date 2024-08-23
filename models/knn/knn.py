@@ -2,7 +2,8 @@ from collections import Counter
 import numpy as np
 
 class KNN:
-    def __init__(self, k):
+    def __init__(self, k, p):
+        self.p = p
         self.k = k
     
     def fit(self, X, y):
@@ -15,9 +16,9 @@ class KNN:
         # print('x_pred:', x_pred.shape)
         # print('X:', self.X.shape)
         result = self.X - x_pred
-        result = np.sum(result**2, axis=1)
+        result = np.sum(result**self.p, axis=1)
         
-        result = np.sqrt(result)
+        result = result**(1/self.p)
 
         # print('result:', result[0])
 
