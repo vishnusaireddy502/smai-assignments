@@ -8,17 +8,25 @@ class KNN:
     def fit(self, X, y):
         self.X = X
         self.y = y
+        
     def predict(self, x_pred):
         y_pred = []
+        # x_pred = np.array(x_pred).reshape(1, -1)
+        print('x_pred:', x_pred.shape)
+        print('X:', self.X.shape)
         result = self.X - x_pred
         result = np.sum(result**2, axis=1)
+        
         result = np.sqrt(result)
+
+        print('result:', result[0])
 
         
         result = result.tolist()
         result_sorted = sorted(result)
-        print('result:', result)
-        print('result_sorted:', result_sorted)
+        # print('result:', result)
+        # print('result_sorted:', result_sorted)
+
         # result_sorted = result_sorted.
 
 
@@ -29,7 +37,7 @@ class KNN:
         y_pred = Counter(y_pred)
 
         max = -100000
-        print('y_pred:', y_pred)
+        # print('y_pred:', y_pred)
 
         for key, value in y_pred.items():
             if value > max:
