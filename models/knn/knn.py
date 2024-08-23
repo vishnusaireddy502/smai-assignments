@@ -8,18 +8,18 @@ class KNN:
     def fit(self, X, y):
         self.X = X
         self.y = y
-        
+
     def predict(self, x_pred):
         y_pred = []
         # x_pred = np.array(x_pred).reshape(1, -1)
-        print('x_pred:', x_pred.shape)
-        print('X:', self.X.shape)
+        # print('x_pred:', x_pred.shape)
+        # print('X:', self.X.shape)
         result = self.X - x_pred
         result = np.sum(result**2, axis=1)
         
         result = np.sqrt(result)
 
-        print('result:', result[0])
+        # print('result:', result[0])
 
         
         result = result.tolist()
