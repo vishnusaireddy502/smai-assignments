@@ -30,6 +30,8 @@ KNN.fit(X_train, y_train)
 # print(y_train[1])
 
 # Predict the genre of the first 10 songs in the ṇtest set
+best_accuracy = 0
+best_k = 0
 y_pred = []
 count = 0
 for i in range(len(X_test)):
@@ -39,6 +41,162 @@ for i in range(len(X_test)):
     if y_pred[i] == y_test[i]:
         count += 1
 print(count)
-print(f'Accuracy: {count/len(y_pred)}')
+print(f'Accuracy: {count/len(y_pred)} for k = 1')
+if count/len(y_pred) > best_accuracy:
+    best_accuracy = count/len(y_pred)
+    best_k = 1
+
+KNN = a1.KNN(3, 3)
+KNN.fit(X_train, y_train)
+
+# Predict the genre of the first 10 songs in the ṇtest set
+y_pred = []
+count = 0
+TP = 0
+TN = 0
+FP = 0
+FN = 0
+for i in range(len(X_test)):
+    y_pred.append(KNN.predict(X_test.iloc[i]))
+    # print(f'Predicted genre: {y_pred[i]}')
+    # print(f'Actual genre: {y_train[i]}')
+
+    if y_pred[i] == y_test[i]:
+        count += 1
+        TP += 1
+    else:
+        FP += 1
+        FN += 1
+
+      
+print('Accuracy:', count/len(y_pred), 'for k = 3')
+
+if count/len(y_pred) > best_accuracy:
+    best_accuracy = count/len(y_pred)
+    best_k = 3
+
+KNN = a1.KNN(5, 3)
+KNN.fit(X_train, y_train)
+
+# Predict the genre of the first 10 songs in the ṇtest set
+y_pred = []
+count = 0
+for i in range(len(X_test)):
+    y_pred.append(KNN.predict(X_test.iloc[i]))
+    # print(f'Predicted genre: {y_pred[i]}')
+    # print(f'Actual genre: {y_train[i]}')
+    if y_pred[i] == y_test[i]:
+        count += 1
+print('Accuracy:', count/len(y_pred), 'for k = 5')
+
+if count/len(y_pred) > best_accuracy:
+    best_accuracy = count/len(y_pred)
+    best_k = 5
+
+best_distance = 0
+
+KNN = a1.KNN(best_k, 1)
+KNN.fit(X_train, y_train)
+
+# Predict the genre of the first 10 songs in the ṇtest set
+y_pred = []
+count = 0
+for i in range(len(X_test)):
+    y_pred.append(KNN.predict(X_test.iloc[i]))
+    # print(f'Predicted genre: {y_pred[i]}')
+    # print(f'Actual genre: {y_train[i]}')
+    if y_pred[i] == y_test[i]:
+        count += 1
+print('Accuracy:', count/len(y_pred), f'for k = {best_k}')
+
+if count/len(y_pred) > best_accuracy:
+    best_accuracy = count/len(y_pred)
+    best_distance = 1
+
+KNN = a1.KNN(best_k, 2)
+KNN.fit(X_train, y_train)
+
+# Predict the genre of the first 10 songs in the ṇtest set
+y_pred = []
+count = 0
+for i in range(len(X_test)):
+    y_pred.append(KNN.predict(X_test.iloc[i]))
+    # print(f'Predicted genre: {y_pred[i]}')
+    # print(f'Actual genre: {y_train[i]}')
+    if y_pred[i] == y_test[i]:
+        count += 1
+print('Accuracy:', count/len(y_pred), f'for k = {best_k}')
+
+if count/len(y_pred) > best_accuracy:
+    best_accuracy = count/len(y_pred)
+    best_distance = 2
+
+KNN = a1.KNN(best_k, 3)
+KNN.fit(X_train, y_train)
+
+# Predict the genre of the first 10 songs in the ṇtest set
+y_pred = []
+count = 0
+
+for i in range(len(X_test)):
+    y_pred.append(KNN.predict(X_test.iloc[i]))
+    # print(f'Predicted genre: {y_pred[i]}')
+    # print(f'Actual genre: {y_train[i]}')
+    if y_pred[i] == y_test[i]:
+        count += 1
+print('Accuracy:', count/len(y_pred), f'for k = {best_k}')
+
+if count/len(y_pred) > best_accuracy:
+    best_accuracy = count/len(y_pred)
+    best_distance = 3
+
+print(f'Best accuracy: {best_accuracy} for k = {best_k} and distance = {best_distance}')
+
+
+
+
+test_data = pd.read_csv(r'data\external\spotify_test.csv')
+train_data = pd.read_csv(r'data\external\spotify_train.csv')
+val_data = pd.read_csv(r'data\external\spotify_val.csv')
+
+X_val = val_data[['danceability', 'energy', 'loudness', 'speechiness', 'acousticness', 'instrumentalness', 'liveness', 'valence', 'tempo']]
+y_val = val_data['track_genre']
+
+X = train_data[['danceability', 'energy', 'loudness', 'speechiness', 'acousticness', 'instrumentalness', 'liveness', 'valence', 'tempo']]
+y = train_data['track_genre']
+
+X_test = test_data[['danceability', 'energy', 'loudness', 'speechiness', 'acousticness', 'instrumentalness', 'liveness', 'valence', 'tempo']]
+y_test = test_data['track_genre']
+
+KNN = a1.KNN(best_k, best_distance)
+KNN.fit(X, y)
+
+# Predict the genre of the first 10 songs in the ṇtest set
+
+y_pred = []
+count = 0
+for i in range(len(val_data)):
+    y_pred.append(KNN.predict(X_val.iloc[i]))
+    # print(f'Predicted genre: {y_pred[i]}')
+    # print(f'Actual genre: {y_train[i]}')
+    if y_pred[i] == y_val[i]:
+        count += 1
+print('Accuracy on Validation:', count/len(y_pred), f'for k = {best_k}')
+
+y_pred = []
+count = 0
+
+for i in range(len(X_test)):
+    y_pred.append(KNN.predict(X_test.iloc[i]))
+    # print(f'Predicted genre: {y_pred[i]}')
+    # print(f'Actual genre: {y_train[i]}')
+    if y_pred[i] == y_test[i]:
+        count += 1  
+print('Accuracy on test:', count/len(y_pred), f'for k = {best_k}')
+
+
+
+
+
 
 
