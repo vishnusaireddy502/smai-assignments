@@ -12,6 +12,7 @@ data_without_duplicates = data.drop_duplicates(subset=columns_to_check, keep='fi
 test_data = pd.read_csv(r'data\external\spotify-2\test.csv')
 train_data = pd.read_csv(r'data\external\spotify-2\train.csv')
 val_data = pd.read_csv(r'data\external\spotify-2\validate.csv')
+print('data loaded')
 
 X = data[['danceability', 'energy', 'loudness', 'speechiness', 'acousticness', 'instrumentalness', 'liveness', 'valence', 'tempo']]
 y = data['track_genre']
@@ -111,7 +112,7 @@ for i in range(len(X_test)):
     # print(f'Actual genre: {y_train[i]}')
     if y_pred[i] == y_test[i]:
         count += 1
-print('Accuracy:', count/len(y_pred), f'for k = {best_k}')
+print('Accuracy:', count/len(y_pred), f'for k = {best_k}', f'and distance = 1')
 
 if count/len(y_pred) > best_accuracy:
     best_accuracy = count/len(y_pred)
@@ -129,7 +130,7 @@ for i in range(len(X_test)):
     # print(f'Actual genre: {y_train[i]}')
     if y_pred[i] == y_test[i]:
         count += 1
-print('Accuracy:', count/len(y_pred), f'for k = {best_k}')
+print('Accuracy:', count/len(y_pred), f'for k = {best_k}', f'and distance = 2')
 
 if count/len(y_pred) > best_accuracy:
     best_accuracy = count/len(y_pred)
@@ -148,7 +149,7 @@ for i in range(len(X_test)):
     # print(f'Actual genre: {y_train[i]}')
     if y_pred[i] == y_test[i]:
         count += 1
-print('Accuracy:', count/len(y_pred), f'for k = {best_k}')
+print('Accuracy:', count/len(y_pred), f'for k = {best_k}', f'and distance = 3')
 
 if count/len(y_pred) > best_accuracy:
     best_accuracy = count/len(y_pred)
