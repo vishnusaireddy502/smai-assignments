@@ -57,7 +57,7 @@ class LinearRegression:
         return np.sqrt(self.Varienace())
     
 
-    def Plot(self,fig, ax, mse, variance, show = True):
+    def Plot(self,fig, ax, mse, variance, show = True, maxDegree = 10):
         import matplotlib.pyplot as plt
         ax[0,0].scatter(self.X, self.y)
         ax[0,0].scatter(self.X, self.predict(self.X), color='red') 
@@ -68,7 +68,7 @@ class LinearRegression:
         ax[0,1].set_xlabel('Degree')
         ax[0,1].set_ylabel('Error')
 
-        ax[0,1].set_xlim(1,10)
+        ax[0,1].set_xlim(1,maxDegree)
         ax[0,1].set_title(f'MSE vs Degree')
 
         ax[1,1].plot(np.arange(1,self.degree + 1), variance, label='Variance')
@@ -76,7 +76,7 @@ class LinearRegression:
         ax[1,1].set_ylabel('Error')
         ax[1,1].set_title(f'Variance vs Degree')
         # ax[0,1].legend()
-        ax[1,1].set_xlim(1,10)
+        ax[1,1].set_xlim(1,maxDegree)
 
         
         # plt.title(f'Linear Regression with degree {self.degree}')

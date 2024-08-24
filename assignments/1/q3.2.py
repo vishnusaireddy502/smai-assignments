@@ -41,7 +41,7 @@ for i in range(1, 21):
     print('Variance:', linear_regression.Varienace())
     variance.append(linear_regression.Varienace())
     print('Coefficients:', linear_regression.coefficients)
-    fig = linear_regression.Plot(fig, ax, mse, variance, show=False)
+    fig = linear_regression.Plot(fig, ax, mse, variance,maxDegree=20, show=False)
     fig_name = r'C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\1\figures\Linreg_regular\linreg_deg_' + f'{i}.jpg'
     fig.savefig(fig_name)
     print('\n')
