@@ -9,6 +9,10 @@ columns_to_check = [col for col in data.columns if col != 'track_genre']
 data_without_duplicates = data.drop_duplicates(subset=columns_to_check, keep='first')
 # data = data.drop_duplicates
 
+test_data = pd.read_csv(r'data\external\spotify-2\test.csv')
+train_data = pd.read_csv(r'data\external\spotify-2\train.csv')
+val_data = pd.read_csv(r'data\external\spotify-2\validate.csv')
+
 X = data[['danceability', 'energy', 'loudness', 'speechiness', 'acousticness', 'instrumentalness', 'liveness', 'valence', 'tempo']]
 y = data['track_genre']
 
@@ -155,9 +159,7 @@ print(f'Best accuracy: {best_accuracy} for k = {best_k} and distance = {best_dis
 
 
 
-test_data = pd.read_csv(r'data\external\spotify_test.csv')
-train_data = pd.read_csv(r'data\external\spotify_train.csv')
-val_data = pd.read_csv(r'data\external\spotify_val.csv')
+
 
 X_val = val_data[['danceability', 'energy', 'loudness', 'speechiness', 'acousticness', 'instrumentalness', 'liveness', 'valence', 'tempo']]
 y_val = val_data['track_genre']
