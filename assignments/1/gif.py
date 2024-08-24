@@ -5,8 +5,8 @@ import numpy as np
 import os
 
 # Initialize some settings
-image_folder = r'C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\1\figures\Linreg'
-output_gif_path = r"C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\1\figures\Linreg\animated_presentation.gif"
+image_folder = r'C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\1\figures\Linreg_regular'
+output_gif_path = r"C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\1\figures\Linreg_regular\animated_presentation.gif"
 duration_per_frame = 1000  # milliseconds
 
 # Collect all image paths

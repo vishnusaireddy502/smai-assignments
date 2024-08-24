@@ -46,20 +46,5 @@ for i in range(1, 11):
     fig.savefig(fig_name)
     print('\n')
 
-# plt.plot(np.arange(1,11).reshape(10), mse, label='MSE')
-# plt.plot(np.arange(1,11).reshape(10), variance, label='Variance')
-# plt.xlabel('Degree')
-# plt.ylabel('Error')
-# plt.legend()
-# plt.title('MSE and Variance vs Degree')
-# plt.savefig(os.path.join('figures', 'linreg', 'MSE_Variance_vs_Degree.png'))
 
-# plt.show()
-
-# print('MSE:-',linear_regression.MSE())
-# print('Variance:-',linear_regression.Varienace())
-# print('Coefficients:-',linear_regression.coefficients)
-# linear_regression.Plot()
-
-# print(linear_regression.predict(np.array([5,2]))) 
 
