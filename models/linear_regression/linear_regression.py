@@ -47,7 +47,9 @@ class LinearRegression:
         return X_vector @ self.coefficients
 
     def Varienace(self):
-        return np.mean((self.y - np.mean(self.predict(self.X)))**2)
+        predictions = self.predict(self.X)
+        return np.var(predictions)
+
     def MSE(self):
         return np.mean((self.y - self.predict(self.X))**2)
 
@@ -55,16 +57,35 @@ class LinearRegression:
         return np.sqrt(self.Varienace())
     
 
-    def Plot(self, show = True):
+    def Plot(self,fig, ax, mse, variance, show = True):
         import matplotlib.pyplot as plt
-        plt.scatter(self.X, self.y)
-        plt.scatter(self.X, self.predict(self.X), color='red') 
-        plt.title(f'Linear Regression with degree {self.degree}')
-        fig_name = r'C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\1\figures\Linreg\linreg_deg_' + f'{self.degree}.jpg'
-        plt.savefig(fig_name)
+        ax[0,0].scatter(self.X, self.y)
+        ax[0,0].scatter(self.X, self.predict(self.X), color='red') 
+        ax[0,0].set_title(f'Linear Regression with degree {self.degree}')
 
-        if show:  
-            plt.show()
-        plt.close()
+        ax[0,1].plot(np.arange(1,self.degree + 1), mse, label='MSE')
+
+        ax[0,1].set_xlabel('Degree')
+        ax[0,1].set_ylabel('Error')
+
+        ax[0,1].set_xlim(1,10)
+        ax[0,1].set_title(f'MSE vs Degree')
+
+        ax[1,1].plot(np.arange(1,self.degree + 1), variance, label='Variance')
+        ax[1,1].set_xlabel('Degree')
+        ax[1,1].set_ylabel('Error')
+        ax[1,1].set_title(f'Variance vs Degree')
+        # ax[0,1].legend()
+        ax[1,1].set_xlim(1,10)
+
+        
+        # plt.title(f'Linear Regression with degree {self.degree}')
+        fig_name = r'C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\1\figures\Linreg\linreg_deg_' + f'{self.degree}.jpg'
+        # plt.savefig(fig_name)
+        return fig
+
+        # if show:  
+        #     plt.show()
+        # plt.close()
 
         
