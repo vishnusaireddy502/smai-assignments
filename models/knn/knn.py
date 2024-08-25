@@ -59,7 +59,7 @@ from collections import Counter
 import numpy as np
 
 class KNN:
-    def __init__(self, k, p):
+    def __init__(self, k, p=1):
         self.k = k
         self.p = p
     
