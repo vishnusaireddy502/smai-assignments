@@ -200,6 +200,26 @@ print('Accuracy on test:', count/len(y_pred), f'for k = {best_k}')
 
 
 
+k_values = [1, 3, 5]
+accuracy_values = []
 
+for k in k_values:
+    KNN = a1.KNN(k, best_distance)
+    KNN.fit(X_train, y_train)
+
+    y_pred = []
+    count = 0
+    for i in range(len(X_test)):
+        y_pred.append(KNN.predict(X_test.iloc[i]))
+        if y_pred[i] == y_test[i]:
+            count += 1
+    accuracy = count / len(y_pred)
+    accuracy_values.append(accuracy)
+
+plt.plot(k_values, accuracy_values)
+plt.xlabel('k')
+plt.ylabel('Accuracy')
+plt.title('KNN Accuracy on Test Data')
+plt.show()
 
 
