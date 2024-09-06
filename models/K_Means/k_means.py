@@ -11,8 +11,6 @@ class k_means:
         shape = list(x.shape)
         shape = shape.insert(0, self.k)
 
-        print(type(x.shape[0]))
-
         self.means = np.random.randint(0, x.shape[0], size = self.k)
         # to ensure unique values
         while len(np.unique(self.means)) < len(self.means):
