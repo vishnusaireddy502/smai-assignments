@@ -27,8 +27,5 @@ x = feather.read_feather(r'C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\sma
 x = x.iloc[:5,:]
 x = x.to_numpy()
  
-k.fit(x)
-
-
-
+ k.fit(x) 
 
