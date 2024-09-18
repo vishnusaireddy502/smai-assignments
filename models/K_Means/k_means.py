@@ -90,7 +90,7 @@ class k_means:
     def print_clusters(self):
         for j in range(self.k):
             cluster_words = self.words[self.clusters == j]
-            print(f"Cluster {j}: {', '.join(cluster_words[:10])}...")
+            print(f"Cluster {j}: {', '.join(cluster_words[:])}...")
     
     def InterClusterDistance(self):
         dist = 0
