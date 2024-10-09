@@ -109,6 +109,7 @@ def NormalizeAndStandardize(data):
 normalized_data = NormalizeAndStandardize(data)
 print(normalized_data.info())
 print('No of null count:', normalized_data.isnull().sum().sum())
+print(data['quality'].value_counts())
 #Null count is 0, so no missing values
 
 

@@ -1,4 +1,7 @@
 
+import numpy as np
+import matplotlib.pyplot as plt
+import pandas as pd
 
 class MLP:
     def __init__(self, lr = 0.01, activation = 'sigmoid', optimizer = 'sgd', hidden_layers = 2, neurons_per_layer = 10, batch_size = 32, epochs = 100):
@@ -9,6 +12,8 @@ class MLP:
         self.neurons_per_layer = neurons_per_layer
         self.batch_size = batch_size
         self.epochs = epochs
+    
+    def init_weights(self, X, y, hidden_layers, neurons_per_layer):
         """
         Shape of X = [N, D]
         N: Number of samples
@@ -31,7 +36,7 @@ class MLP:
                 self.model.append(np.random.randn(neurons_per_layer, y.shape[1]))
             else:
                 self.model.append(np.random.randn(neurons_per_layer, neurons_per_layer))
-        self.model = np.array(self.model)
+        
 
     
     def set_lr(self, lr):
@@ -89,12 +94,16 @@ class MLP:
             if i == 0:
                 self.raw_outputs.append( X@ self.model[i])
                 self.outputs.append(self.activation_fn(self.raw_outputs[-1]))
+            elif i == self.hidden_layers - 1:
+                self.raw_outputs.append( self.outputs[-1] @ self.model[i])
+                self.outputs.append(self.raw_outputs[-1])
             else:
                 self.raw_outputs.append( self.outputs[-1] @ self.model[i])
-                self.outputs.append(self.activation_fn(self.raw_outputs))
-        # return True 
+                self.outputs.append(self.activation_fn(self.raw_outputs[-1]))
+        return self.outputs[-1]
 
     def backward(self, X, y):
+
         self.delta = []
         dJdW = []
         '''
@@ -110,14 +119,35 @@ class MLP:
             ...
             dJdW_{hidden_layers}: [neurons_per_layer, 1]
 
+            X: [N, D]
+            y: [N, 1]
+
+            raw_outputs: [raw_output1, raw_output2, ..., raw_output_{hidden_layers}]
+            raw_output1: [N, neurons_per_layer]
+            raw_output2: [N, neurons_per_layer]
+            ...
+            raw_output_{hidden_layers}: [N, 1]
+
+            outputs: [output1, output2, ..., output_{hidden_layers}]
+            output1: [N, neurons_per_layer]
+            output2: [N, neurons_per_layer]
+            ...
+            output_{hidden_layers}: [N, 1]
+
+
+
 
              '''
+
+        # Something is wrong here. 
 
         for i in range(self.hidden_layers - 1, -1, -1):
             if i == self.hidden_layers - 1:
                 self.delta.append((self.outputs[-1] - y) * self.activation_derivative(self.raw_outputs[-1]))
             else:
                 self.delta.append(self.delta[-1] @ self.model[i + 1].T * self.activation_derivative(self.raw_outputs[i]))
+
+        self.delta = self.delta[::-1]
     
         for i in range(self.hidden_layers):
             if i == 0:
@@ -128,7 +158,7 @@ class MLP:
 
     def activation_fn(self, x):
         if self.activation == 'sigmoid':
-            return 1 / (1 + np.exp(-x))
+            return np.longdouble(1 / (1 + np.exp(-x)))
         elif self.activation == 'relu':
             return np.maximum(0, x)
         elif self.activation == 'tanh':
@@ -138,38 +168,92 @@ class MLP:
     
     def activation_derivative(self, z):
         if self.activation == 'sigmoid':
-            return np.exp(-z) / (1 + np.exp(-z)) ** 2
+            return np.longdouble(np.exp(-z) / (1 + np.exp(-z)) ** 2)
+
         elif self.activation == 'relu':
             return 1 * (z > 0)
+
         elif self.activation == 'tanh':
             return 1 - z ** 2
+
         else:
             return z
 
     def cost_fn(self, X, y):
-        return np.sum(self.forward(X) - y) ** 2
+        # print("type of self.forward", type(self.forward(X)))
+        # print("type of y", type(y))
+        return np.sum(self.forward(X) - y, axis = 0) ** 2
         
 
     def predict(self, X):
-        pass
+        return self.forward(X)
     
     def fit(self, X, y):
         # do forward pass
         # do backward pass to get gradients
         # update weights
 
-        for epoch in range(self.epochs):
-            for i in range(0, X.shape[0], self.batch_size):
-                X_batch = X[i:i+self.batch_size]
-                y_batch = y[i:i+self.batch_size]
+        self.init_weights(X, y, self.hidden_layers, self.neurons_per_layer)
+        if self.optimizer == 'mini-batch':
+            min = np.inf
+            max = -np.inf
+            for epoch in range(self.epochs):
+                for i in range(0, X.shape[0], self.batch_size):
+                    X_batch = X[i:i+self.batch_size]
+                    y_batch = y[i:i+self.batch_size]
 
-                self.forward(X_batch)
+                    self.forward(X_batch)
 
-                dJdW = self.backward(X_batch, y_batch)
+                    dJdW = self.backward(X_batch, y_batch)
+                    for i in range(self.hidden_layers):
+                        # print(f"shape of model[{i}] and dJdW[{i}]: ", self.model[i].shape, dJdW[i].shape)
+                        self.model[i] -= self.lr * dJdW[i]
+                    if self.cost_fn(X_batch, y_batch) < min:
+                        min = self.cost_fn(X_batch, y_batch)
+                    if self.cost_fn(X_batch, y_batch) > max:
+                        max = self.cost_fn(X_batch, y_batch)
+                    print(f'Epoch: {epoch} Loss: {self.cost_fn(X_batch, y_batch)}')
+            print(f'Min: {min} Max: {max}')
+
+        elif self.optimizer == 'batch':
+            for epoch in range(self.epochs):
+                self.forward(X)
+                dJdW = self.backward(X, y)
                 for i in range(self.hidden_layers):
                     self.model[i] -= self.lr * dJdW[i]
-                print(f'Epoch: {epoch} Loss: {self.cost_fn(X_batch, y_batch)}')
-            
+                print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)}')
 
+        elif self.optimizer == 'sgd':
+            for epoch in range(self.epochs):
+                for i in range(X.shape[0]):
+                    
+                    X_single = X[i: i+1]
+                    y_single = y[i: i+1]
 
+                    self.forward(X_single)
+
+                    dJdW = self.backward(X_single, y_single)
+                    
+                    for i in range(self.hidden_layers):
+                        self.model[i] -= self.lr * dJdW[i]
+                print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)}')
+
+import pandas as pd
 ## testin the model
+data = pd.read_csv(r'C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\data\external\WineQT.csv')
+data = data.drop(columns=['Id'])
+labels = data.columns
+print(labels)
+y = data['quality']
+X = data.drop(columns=['quality'])
+
+X = X.to_numpy()
+y = y.to_numpy().reshape(-1, 1)
+
+mlp = MLP(lr = 0.01, activation = 'sigmoid', optimizer = 'mini-batch', hidden_layers = 2, neurons_per_layer = 10, batch_size = 32, epochs = 100)
+mlp.fit(X, y)
+
+print('Predicting the values')
+
+print(mlp.forward(X[30]))
+print(y[30])
