@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 class MLP:
-    def __init__(self, lr = 0.01, activation = 'sigmoid', optimizer = 'sgd', hidden_layers = 2, neurons_per_layer = 10, batch_size = 32, epochs = 100):
+    def __init__(self, lr = 0.01, activation = 'sigmoid', optimizer = 'sgd', hidden_layers = 2, neurons_per_layer = [10, 10], batch_size = 32, epochs = 100):
         self.lr = lr
         self.activation = activation
         self.optimizer = optimizer
@@ -13,7 +13,7 @@ class MLP:
         self.batch_size = batch_size
         self.epochs = epochs
     
-    def init_weights(self, X, y, hidden_layers, neurons_per_layer):
+    def init_weights(self, X, y, hidden_layers = 2, neurons_per_layer = [10,10]):
         """
         Shape of X = [N, D]
         N: Number of samples
@@ -28,14 +28,18 @@ class MLP:
         Shape of y = [N, 1]
 
         """
+
+        if len(neurons_per_layer) != hidden_layers:
+            raise ValueError('Number of neurons per layer should be equal to number of hidden layers')
+
         self.model = []
         for i in range(hidden_layers):
             if i == 0:
-                self.model.append(np.random.randn(X.shape[1], neurons_per_layer))
+                self.model.append(np.random.randn(X.shape[1], neurons_per_layer[i]))
             elif i == hidden_layers - 1:
-                self.model.append(np.random.randn(neurons_per_layer, y.shape[1]))
+                self.model.append(np.random.randn(neurons_per_layer[i], y.shape[1]))
             else:
-                self.model.append(np.random.randn(neurons_per_layer, neurons_per_layer))
+                self.model.append(np.random.randn(neurons_per_layer[i-1], neurons_per_layer[i]))
         
 
     
@@ -95,8 +99,8 @@ class MLP:
                 self.raw_outputs.append( X@ self.model[i])
                 self.outputs.append(self.activation_fn(self.raw_outputs[-1]))
             elif i == self.hidden_layers - 1:
-                self.raw_outputs.append( self.outputs[-1] @ self.model[i])
-                self.outputs.append(self.raw_outputs[-1])
+                self.raw_outputs.append(self.outputs[-1] @ self.model[i])
+                self.outputs.append(self.activation_fn(self.raw_outputs[-1]))
             else:
                 self.raw_outputs.append( self.outputs[-1] @ self.model[i])
                 self.outputs.append(self.activation_fn(self.raw_outputs[-1]))
@@ -159,10 +163,12 @@ class MLP:
     def activation_fn(self, x):
         if self.activation == 'sigmoid':
             return np.longdouble(1 / (1 + np.exp(-x)))
+
         elif self.activation == 'relu':
             return np.maximum(0, x)
+
         elif self.activation == 'tanh':
-            return np.tanh(x)
+            return np.longdouble(np.tanh(x))
         else:
             return x
     
@@ -174,7 +180,7 @@ class MLP:
             return 1 * (z > 0)
 
         elif self.activation == 'tanh':
-            return 1 - z ** 2
+            return np.longdouble(1 - z ** 2)
 
         else:
             return z
@@ -182,7 +188,7 @@ class MLP:
     def cost_fn(self, X, y):
         # print("type of self.forward", type(self.forward(X)))
         # print("type of y", type(y))
-        return np.sum(self.forward(X) - y, axis = 0) ** 2
+        return np.longdouble(np.sum(self.forward(X) - y) ** 2)
         
 
     def predict(self, X):
@@ -208,12 +214,12 @@ class MLP:
                     for i in range(self.hidden_layers):
                         # print(f"shape of model[{i}] and dJdW[{i}]: ", self.model[i].shape, dJdW[i].shape)
                         self.model[i] -= self.lr * dJdW[i]
-                    if self.cost_fn(X_batch, y_batch) < min:
-                        min = self.cost_fn(X_batch, y_batch)
-                    if self.cost_fn(X_batch, y_batch) > max:
-                        max = self.cost_fn(X_batch, y_batch)
+                    # if self.cost_fn(X_batch, y_batch) < min:
+                    #     min = self.cost_fn(X_batch, y_batch)
+                    # if self.cost_fn(X_batch, y_batch) > max:
+                    #     max = self.cost_fn(X_batch, y_batch)
                     print(f'Epoch: {epoch} Loss: {self.cost_fn(X_batch, y_batch)}')
-            print(f'Min: {min} Max: {max}')
+            # print(f'Min: {min} Max: {max}')
 
         elif self.optimizer == 'batch':
             for epoch in range(self.epochs):
@@ -245,12 +251,15 @@ data = data.drop(columns=['Id'])
 labels = data.columns
 print(labels)
 y = data['quality']
+y = pd.get_dummies(y)
+# print(y)
 X = data.drop(columns=['quality'])
 
 X = X.to_numpy()
-y = y.to_numpy().reshape(-1, 1)
+# y = y.to_numpy().reshape(-1, 1)
+y = y.to_numpy()
 
-mlp = MLP(lr = 0.01, activation = 'sigmoid', optimizer = 'mini-batch', hidden_layers = 2, neurons_per_layer = 10, batch_size = 32, epochs = 100)
+mlp = MLP(lr = 0.01, activation = 'sigmoid', optimizer = 'mini-batch', hidden_layers = 2, neurons_per_layer = [10, 10], batch_size = 32, epochs = 100)
 mlp.fit(X, y)
 
 print('Predicting the values')
