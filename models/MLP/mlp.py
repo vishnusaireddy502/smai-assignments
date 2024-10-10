@@ -34,15 +34,15 @@ class MLP:
             raise ValueError('Number of neurons per layer should be equal to number of hidden layers')
 
         self.model = []
-        for i in range(hidden_layers):
+        for i in range(hidden_layers + 1):
             if i == 0:
                 self.model.append(np.random.randn(X.shape[1], neurons_per_layer[i])/np.sqrt(X.shape[1]))
-            elif i == hidden_layers - 1:
-                self.model.append(np.random.randn(neurons_per_layer[i], y.shape[1])/np.sqrt(neurons_per_layer[i]))
+            elif i == hidden_layers :
+                self.model.append(np.random.randn(neurons_per_layer[i-1], y.shape[1])/np.sqrt(neurons_per_layer[i-1]))
                 
             else:
                 self.model.append(np.random.randn(neurons_per_layer[i-1], neurons_per_layer[i])/np.sqrt(neurons_per_layer[i-1]))
-            print(f"Shape of model[{i}]: ", self.model[i].shape)
+            # print(f"Shape of model[{i}]: ", self.model[i].shape)
     
     def set_lr(self, lr):
         self.lr = lr
@@ -95,12 +95,12 @@ class MLP:
         self.outputs = []
         self.raw_outputs = []
         
-        for i in range(self.hidden_layers):
+        for i in range(self.hidden_layers + 1):
             if i == 0:
                 self.raw_outputs.append( X@ self.model[i])
                 self.outputs.append(self.activation_fn(self.raw_outputs[-1]))
-            elif i == self.hidden_layers - 1:
-                print(self.outputs[-1].shape, self.model[i].shape)
+            elif i == self.hidden_layers:
+                # print(self.outputs[-1].shape, self.model[i].shape)
                 self.raw_outputs.append(self.outputs[-1] @ self.model[i])
                 self.outputs.append(self.activation_fn(self.raw_outputs[-1]))
             else:
@@ -150,8 +150,8 @@ class MLP:
 
         # Something is wrong here. 
 
-        for i in range(self.hidden_layers - 1, -1, -1):
-            if i == self.hidden_layers - 1:
+        for i in range(self.hidden_layers , -1, -1):
+            if i == self.hidden_layers :
                 self.delta.append((self.outputs[-1] - y) * self.activation_derivative(self.raw_outputs[-1]))
             else:
                 self.delta.append(self.delta[-1] @ self.model[i + 1].T * self.activation_derivative(self.raw_outputs[i]))
@@ -280,7 +280,7 @@ X = X.to_numpy()
 # y = y.to_numpy().reshape(-1, 1)
 y = y.to_numpy()
 
-mlp = MLP(lr = 0.01, activation = 'tanh', optimizer = 'mini-batch', hidden_layers = 2, neurons_per_layer = [10, 10], batch_size = 32, epochs = 100)
+mlp = MLP(lr = 0.01, activation = 'tanh', optimizer = 'mini-batch', hidden_layers = 3, neurons_per_layer = [10, 20, 10], batch_size = 32, epochs = 100, classification=True)
 mlp.fit(X, y)
 
 print('Predicting the values')
