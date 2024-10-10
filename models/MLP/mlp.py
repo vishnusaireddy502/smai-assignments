@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 class MLP:
-    def __init__(self, lr = 0.01, activation = 'sigmoid', optimizer = 'sgd', hidden_layers = 2, neurons_per_layer = [10, 10], batch_size = 32, epochs = 100):
+    def __init__(self, lr = 0.01, activation = 'sigmoid', optimizer = 'sgd', hidden_layers = 2, neurons_per_layer = [10, 10], batch_size = 32, epochs = 100, classification = True):
         self.lr = lr
         self.activation = activation
         self.optimizer = optimizer
@@ -12,6 +12,7 @@ class MLP:
         self.neurons_per_layer = neurons_per_layer
         self.batch_size = batch_size
         self.epochs = epochs
+        self.classification = classification
     
     def init_weights(self, X, y, hidden_layers = 2, neurons_per_layer = [10,10]):
         """
@@ -35,13 +36,13 @@ class MLP:
         self.model = []
         for i in range(hidden_layers):
             if i == 0:
-                self.model.append(np.random.randn(X.shape[1], neurons_per_layer[i]))
+                self.model.append(np.random.randn(X.shape[1], neurons_per_layer[i])/np.sqrt(X.shape[1]))
             elif i == hidden_layers - 1:
-                self.model.append(np.random.randn(neurons_per_layer[i], y.shape[1]))
+                self.model.append(np.random.randn(neurons_per_layer[i], y.shape[1])/np.sqrt(neurons_per_layer[i]))
+                
             else:
-                self.model.append(np.random.randn(neurons_per_layer[i-1], neurons_per_layer[i]))
-        
-
+                self.model.append(np.random.randn(neurons_per_layer[i-1], neurons_per_layer[i])/np.sqrt(neurons_per_layer[i-1]))
+            print(f"Shape of model[{i}]: ", self.model[i].shape)
     
     def set_lr(self, lr):
         self.lr = lr
@@ -99,11 +100,15 @@ class MLP:
                 self.raw_outputs.append( X@ self.model[i])
                 self.outputs.append(self.activation_fn(self.raw_outputs[-1]))
             elif i == self.hidden_layers - 1:
+                print(self.outputs[-1].shape, self.model[i].shape)
                 self.raw_outputs.append(self.outputs[-1] @ self.model[i])
                 self.outputs.append(self.activation_fn(self.raw_outputs[-1]))
             else:
                 self.raw_outputs.append( self.outputs[-1] @ self.model[i])
                 self.outputs.append(self.activation_fn(self.raw_outputs[-1]))
+        if self.classification:
+            #soft max
+            self.outputs[-1] = np.exp(self.outputs[-1])/np.sum(np.exp(self.outputs[-1]), axis = 1, keepdims=True)
         return self.outputs[-1]
 
     def backward(self, X, y):
@@ -168,7 +173,7 @@ class MLP:
             return np.maximum(0, x)
 
         elif self.activation == 'tanh':
-            return np.longdouble(np.tanh(x))
+            return 1.7159 * np.tanh(2/3 * x)
         else:
             return x
     
@@ -180,7 +185,7 @@ class MLP:
             return 1 * (z > 0)
 
         elif self.activation == 'tanh':
-            return np.longdouble(1 - z ** 2)
+            return 1.14393 * (1 - np.tanh(2/3 * z) ** 2)
 
         else:
             return z
@@ -245,9 +250,25 @@ class MLP:
                 print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)}')
 
 import pandas as pd
+
+def NormalizeAndStandardize(data):
+    data = data.drop(columns=['Id'])
+    labels = data.columns
+    data = data.to_numpy()
+    for i in range(data.shape[1]):
+        # data[:, i] = (data[:, i] - np.mean(data[:, i]))/np.std(data[:, i])
+        data[:, i] = (data[:, i] - np.min(data[:, i]))/(np.max(data[:, i]) - np.min(data[:, i]))
+    return pd.DataFrame(data, columns=labels)
+
 ## testin the model
 data = pd.read_csv(r'C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\data\external\WineQT.csv')
-data = data.drop(columns=['Id'])
+# data = data.drop(columns=['Id'])
+# print(data.info())
+
+normalized_data = NormalizeAndStandardize(data)
+normalized_data['quality'] = data['quality']
+data = normalized_data
+
 labels = data.columns
 print(labels)
 y = data['quality']
@@ -259,10 +280,10 @@ X = X.to_numpy()
 # y = y.to_numpy().reshape(-1, 1)
 y = y.to_numpy()
 
-mlp = MLP(lr = 0.01, activation = 'sigmoid', optimizer = 'mini-batch', hidden_layers = 2, neurons_per_layer = [10, 10], batch_size = 32, epochs = 100)
+mlp = MLP(lr = 0.01, activation = 'tanh', optimizer = 'mini-batch', hidden_layers = 2, neurons_per_layer = [10, 10], batch_size = 32, epochs = 100)
 mlp.fit(X, y)
 
 print('Predicting the values')
 
-print(mlp.forward(X[30]))
+print(mlp.predict(X[30:30+1]))
 print(y[30])

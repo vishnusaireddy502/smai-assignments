@@ -99,7 +99,8 @@ def NormalizeAndStandardize(data):
     labels = data.columns
     data = data.to_numpy()
     for i in range(data.shape[1]):
-        data[:, i] = (data[:, i] - np.mean(data[:, i]))/np.std(data[:, i])
+        # data[:, i] = (data[:, i] - np.mean(data[:, i]))/np.std(data[:, i])
+        data[:, i] = (data[:, i] - np.min(data[:, i]))/(np.max(data[:, i]) - np.min(data[:, i]))
     return pd.DataFrame(data, columns=labels)
 
 # describe_data(data)
@@ -109,7 +110,8 @@ def NormalizeAndStandardize(data):
 normalized_data = NormalizeAndStandardize(data)
 print(normalized_data.info())
 print('No of null count:', normalized_data.isnull().sum().sum())
-print(data['quality'].value_counts())
+normalized_data['quality'] = data['quality']
+print(normalized_data['quality'].value_counts())
 #Null count is 0, so no missing values
 
 
