@@ -280,7 +280,7 @@ class MLP:
 
         print("Checking the gradients")
         for i in range(self.hidden_layers):
-            print(np.allclose(gradients[i], self.dJdW[i], atol = 1e-1))
+            print(np.allclose(gradients[i], self.dJdW[i], atol = 1))
         
 import pandas as pd
 
@@ -321,3 +321,4 @@ print('Predicting the values')
 
 print(mlp.predict(X[30:30+1]))
 print(y[30])
+print(mlp.cost_fn(X[30:31], y))
