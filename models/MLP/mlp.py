@@ -43,6 +43,7 @@ class MLP:
             else:
                 self.model.append(np.random.randn(neurons_per_layer[i-1], neurons_per_layer[i])/np.sqrt(neurons_per_layer[i-1]))
             # print(f"Shape of model[{i}]: ", self.model[i].shape)
+        # self.model = np.array(self.model)
     
     def set_lr(self, lr):
         self.lr = lr
@@ -252,12 +253,16 @@ class MLP:
                     for i in range(self.hidden_layers):
                         self.model[i] -= self.lr * self.dJdW[i]
                 print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)}')
+
     def get_weights(self):
         return self.model
+
     def gradient_check(self, X, y):
         weights = self.get_weights()
+        gradients = []
         epsilon = 1e-5
         for i in range(self.hidden_layers):
+            gradients.append(np.zeros(weights[i].shape))
             for j in range(weights[i].shape[0]):
                 for k in range(weights[i].shape[1]):
                     weights[i][j, k] += epsilon
@@ -265,9 +270,18 @@ class MLP:
                     weights[i][j, k] -= 2* epsilon
                     loss2 = self.cost_fn(X, y)
                     weights[i][j, k] += epsilon
-                    print(f'Gradient: {(loss1 - loss2)/(2*epsilon)}')
-                    print(f'Actual: {self.dJdW[i][j, k]}')
+                    gradients[i][j, k] = (loss1 - loss2)/(2*epsilon)
+                    # print(f'Gradient: {(loss1 - loss2)/(2*epsilon)}')
+                    # print(f'Actual: {self.dJdW[i][j, k]}')
+        # print("Gradients: ")
+        # print(gradients)
+        # print("Actual: ")
+        # print(self.dJdW)
 
+        print("Checking the gradients")
+        for i in range(self.hidden_layers):
+            print(np.allclose(gradients[i], self.dJdW[i], atol = 1e-1))
+        
 import pandas as pd
 
 def NormalizeAndStandardize(data):
@@ -299,9 +313,9 @@ X = X.to_numpy()
 # y = y.to_numpy().reshape(-1, 1)
 y = y.to_numpy()
 
-mlp = MLP(lr = 0.01, activation = 'tanh', optimizer = 'mini-batch', hidden_layers = 3, neurons_per_layer = [10, 20, 10], batch_size = 32, epochs = 100, classification=True)
+mlp = MLP(lr = 0.01, activation = 'sigmoid', optimizer = 'mini-batch', hidden_layers = 3, neurons_per_layer = [10, 20, 10], batch_size = 32, epochs = 100, classification=True)
 mlp.fit(X, y)
-# mlp.gradient_check(X, y)
+mlp.gradient_check(X, y)
 
 print('Predicting the values')
 
