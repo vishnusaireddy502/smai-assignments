@@ -197,6 +197,10 @@ class MLP:
         
 
     def predict(self, X):
+        y_pred = self.forward(X)
+        if self.classification:
+            return np.argmax(y_pred, axis = 1)
+
         return self.forward(X)
     
     def fit(self, X, y):
@@ -215,10 +219,10 @@ class MLP:
 
                     self.forward(X_batch)
 
-                    dJdW = self.backward(X_batch, y_batch)
+                    self.dJdW = self.backward(X_batch, y_batch)
                     for i in range(self.hidden_layers):
                         # print(f"shape of model[{i}] and dJdW[{i}]: ", self.model[i].shape, dJdW[i].shape)
-                        self.model[i] -= self.lr * dJdW[i]
+                        self.model[i] -= self.lr * self.dJdW[i]
                     # if self.cost_fn(X_batch, y_batch) < min:
                     #     min = self.cost_fn(X_batch, y_batch)
                     # if self.cost_fn(X_batch, y_batch) > max:
@@ -229,9 +233,9 @@ class MLP:
         elif self.optimizer == 'batch':
             for epoch in range(self.epochs):
                 self.forward(X)
-                dJdW = self.backward(X, y)
+                self.dJdW = self.backward(X, y)
                 for i in range(self.hidden_layers):
-                    self.model[i] -= self.lr * dJdW[i]
+                    self.model[i] -= self.lr * self.dJdW[i]
                 print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)}')
 
         elif self.optimizer == 'sgd':
@@ -243,11 +247,26 @@ class MLP:
 
                     self.forward(X_single)
 
-                    dJdW = self.backward(X_single, y_single)
+                    self.dJdW = self.backward(X_single, y_single)
                     
                     for i in range(self.hidden_layers):
-                        self.model[i] -= self.lr * dJdW[i]
+                        self.model[i] -= self.lr * self.dJdW[i]
                 print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)}')
+    def get_weights(self):
+        return self.model
+    def gradient_check(self, X, y):
+        weights = self.get_weights()
+        epsilon = 1e-5
+        for i in range(self.hidden_layers):
+            for j in range(weights[i].shape[0]):
+                for k in range(weights[i].shape[1]):
+                    weights[i][j, k] += epsilon
+                    loss1 = self.cost_fn(X, y)
+                    weights[i][j, k] -= 2* epsilon
+                    loss2 = self.cost_fn(X, y)
+                    weights[i][j, k] += epsilon
+                    print(f'Gradient: {(loss1 - loss2)/(2*epsilon)}')
+                    print(f'Actual: {self.dJdW[i][j, k]}')
 
 import pandas as pd
 
@@ -282,6 +301,7 @@ y = y.to_numpy()
 
 mlp = MLP(lr = 0.01, activation = 'tanh', optimizer = 'mini-batch', hidden_layers = 3, neurons_per_layer = [10, 20, 10], batch_size = 32, epochs = 100, classification=True)
 mlp.fit(X, y)
+# mlp.gradient_check(X, y)
 
 print('Predicting the values')
 
