@@ -1,0 +1,20 @@
+X_test len: 914 914
+TP: 144 FP: 85 TN: 1060 FN: 85
+[34m[1mwandb[39m[22m: [32m[41mERROR[39m[49m Expected `data_table` to be `wandb.Table` type, instead got DataFrame
+Traceback (most recent call last):
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 342, in <module>
+    hyper_parametre_turning(data)
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 290, in hyper_parametre_turning
+    wandb_log_metrics(wandb, f1, precision, recall, accuracy, hyperparameters = lr, name='learning_rate')
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 220, in wandb_log_metrics
+    bar_chart = wandb.plot.bar(
+                ^^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\plot\bar.py", line 36, in bar
+    return wandb.plot_table(
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\wandb_run.py", line 2258, in plot_table
+    return custom_chart(
+           ^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\viz.py", line 106, in custom_chart
+    raise Error(
+wandb.errors.Error: Expected `data_table` to be `wandb.Table` type, instead got DataFrame

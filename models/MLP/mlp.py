@@ -204,10 +204,14 @@ class MLP:
 
         return self.forward(X)
     
-    def fit(self, X, y):
+    def fit(self, X, y, plot = False):
         # do forward pass
         # do backward pass to get gradients
         # update weights
+        
+        if plot:
+            self.costs = []
+
 
         self.init_weights(X, y, self.hidden_layers, self.neurons_per_layer)
         if self.optimizer == 'mini-batch':
@@ -228,7 +232,9 @@ class MLP:
                     #     min = self.cost_fn(X_batch, y_batch)
                     # if self.cost_fn(X_batch, y_batch) > max:
                     #     max = self.cost_fn(X_batch, y_batch)
-                    # print(f'Epoch: {epoch} Loss: {self.cost_fn(X_batch, y_batch)}')
+                    print(f'Epoch: {epoch} Loss: {self.cost_fn(X_batch, y_batch)}')
+                    if plot:
+                        self.costs.append(self.cost_fn(X_batch, y_batch))
             # print(f'Min: {min} Max: {max}')
 
         elif self.optimizer == 'batch':
@@ -237,6 +243,8 @@ class MLP:
                 self.dJdW = self.backward(X, y)
                 for i in range(self.hidden_layers):
                     self.model[i] -= self.lr * self.dJdW[i]
+                if plot:
+                    self.costs.append(self.cost_fn(X, y))
                 print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)}')
 
         elif self.optimizer == 'sgd':
@@ -252,7 +260,16 @@ class MLP:
                     
                     for i in range(self.hidden_layers):
                         self.model[i] -= self.lr * self.dJdW[i]
+
+                    if plot:
+                        self.costs.append(self.cost_fn(X_single, y_single))
                 print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)}')
+        if plot:
+            plt.plot(np.arange(len(self.costs)),self.costs)
+            plt.xlabel('Epochs')
+            plt.ylabel('Loss')
+            plt.title('Loss vs Epochs')
+            plt.show()
 
     def get_weights(self):
         return self.model
@@ -283,7 +300,6 @@ class MLP:
             print(np.allclose(gradients[i], self.dJdW[i], atol = 1e-1))
         
 import pandas as pd
-# F1, Precision, Recall, Accuracy
 
 def calculate_metrics(y_true, y_pred):
     tp = 0
@@ -316,51 +332,46 @@ def NormalizeAndStandardize(data):
         data[:, i] = (data[:, i] - np.min(data[:, i]))/(np.max(data[:, i]) - np.min(data[:, i]))
     return pd.DataFrame(data, columns=labels)
 
-## testin the model
-data = pd.read_csv(r'C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\data\external\WineQT.csv')
-# data = data.drop(columns=['Id'])
-# print(data.info())
+# ## testin the model
+# data = pd.read_csv(r'C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\data\external\WineQT.csv')
+# # data = data.drop(columns=['Id'])
+# # print(data.info())
 
-normalized_data = NormalizeAndStandardize(data)
-normalized_data['quality'] = data['quality']
-data = normalized_data
+# normalized_data = NormalizeAndStandardize(data)
+# normalized_data['quality'] = data['quality']
+# data = normalized_data
 
-labels = data.columns
-print(labels)
-y = data['quality']
-y = pd.get_dummies(y)
-# print(y)
-X = data.drop(columns=['quality'])
+# labels = data.columns
+# print(labels)
+# y = data['quality']
+# y = pd.get_dummies(y)
+# # print(y)
+# X = data.drop(columns=['quality'])
 
-X = X.to_numpy()
-# y = y.to_numpy().reshape(-1, 1)
-y = y.to_numpy()
+# X = X.to_numpy()
+# # y = y.to_numpy().reshape(-1, 1)
+# y = y.to_numpy()
 
-mlp = MLP(lr = 1e-4, activation = 'tanh', optimizer = 'mini-batch', hidden_layers = 2, neurons_per_layer = [10, 20], batch_size = 32, epochs = 100, classification=True)
-mlp.fit(X, y)
-mlp.gradient_check(X, y)
+# mlp = MLP(lr = 1e-4, activation = 'tanh', optimizer = 'mini-batch', hidden_layers = 2, neurons_per_layer = [10, 20], batch_size = 32, epochs = 100, classification=True)
+# mlp.fit(X, y)
+# mlp.gradient_check(X, y)
 
-print('Predicting the values')
+# # print('Predicting the values')
 
-y_pred = mlp.forward(X[30:35])
-# print(y_pred)
-# print(y[30:35])
+# # y_pred = mlp.forward(X[30:35])
+# # print(y_pred)
+# # print(y[30:35])
 
-y_pred_temp = mlp.forward(X[30:35])
-# assign 0 to all values except the max value
-y_pred = np.zeros_like(y_pred_temp)
-y_pred[np.arange(len(y_pred_temp)), np.argmax(y_pred_temp, axis=1)] = 1
+# y_pred_temp = mlp.forward(X)
+# # assign 0 to all values except the max value
+# y_pred = np.zeros_like(y_pred_temp)
+# y_pred[np.arange(len(y_pred_temp)), np.argmax(y_pred_temp, axis=1)] = 1
 
-y_true = y[30:35]
-y_true = np.where(y_true == True, 1, 0)
-
-print("y_pred_temp: ", y_pred_temp)
-print("y_pred: ", y_pred)
-print("y_true", y_true)
+# y_true = y
+# y_true = np.where(y_true == True, 1, 0)
 
 
-f1, precision, recall, accuracy = calculate_metrics(y_true, y_pred)
 
-print(y_pred)
-print(y_true)
-print(f'F1: {f1} Precision: {precision} Recall: {recall} Accuracy: {accuracy}')
+# f1, precision, recall, accuracy = calculate_metrics(y_true, y_pred)
+
+# print(f'F1: {f1} Precision: {precision} Recall: {recall} Accuracy: {accuracy}')

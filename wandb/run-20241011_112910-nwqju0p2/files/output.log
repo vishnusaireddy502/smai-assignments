@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 303, in <module>
+    hyper_parametre_turning(data)
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 244, in hyper_parametre_turning
+    model.fit(X, y)
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3/../..\models\MLP\mlp.py", line 221, in fit
+    self.forward(X_batch)
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3/../..\models\MLP\mlp.py", line 112, in forward
+    self.outputs[-1] = np.exp(self.outputs[-1])/np.sum(np.exp(self.outputs[-1]), axis = 1, keepdims=True)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\core\fromnumeric.py", line 2313, in sum
+    return _wrapreduction(a, np.add, 'sum', axis, dtype, out, keepdims=keepdims,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\core\fromnumeric.py", line 86, in _wrapreduction
+    return reduction(axis=axis, out=out, **passkwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\frame.py", line 11670, in sum
+    result = super().sum(axis, skipna, numeric_only, min_count, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\generic.py", line 12506, in sum
+    return self._min_count_stat_function(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\generic.py", line 12471, in _min_count_stat_function
+    nv.validate_func(name, (), kwargs)
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\compat\numpy\function.py", line 418, in validate_func
+    return validation_func(args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\compat\numpy\function.py", line 88, in __call__
+    validate_args_and_kwargs(
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\util\_validators.py", line 223, in validate_args_and_kwargs
+    validate_kwargs(fname, kwargs, compat_args)
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\util\_validators.py", line 165, in validate_kwargs
+    _check_for_default_values(fname, kwds, compat_args)
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\util\_validators.py", line 81, in _check_for_default_values
+    raise ValueError(
+ValueError: the 'keepdims' parameter is not supported in the pandas implementation of sum()

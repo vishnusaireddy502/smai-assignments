@@ -1,0 +1,266 @@
+2024-10-11 12:27:20,156 INFO    StreamThr :9332 [internal.py:wandb_internal():85] W&B internal server running at pid: 9332, started at: 2024-10-11 12:27:20.140535
+2024-10-11 12:27:20,157 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: status
+2024-10-11 12:27:20,161 INFO    WriterThread:9332 [datastore.py:open_for_write():87] open: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\run-qukkig4b.wandb
+2024-10-11 12:27:20,162 DEBUG   SenderThread:9332 [sender.py:send():391] send: header
+2024-10-11 12:27:20,200 DEBUG   SenderThread:9332 [sender.py:send():391] send: run
+2024-10-11 12:27:20,819 INFO    SenderThread:9332 [dir_watcher.py:__init__():211] watching files in: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files
+2024-10-11 12:27:20,819 INFO    SenderThread:9332 [sender.py:_start_run_threads():1200] run started: qukkig4b with start time 1728629840.157272
+2024-10-11 12:27:20,819 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: check_version
+2024-10-11 12:27:20,819 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: check_version
+2024-10-11 12:27:20,917 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: run_start
+2024-10-11 12:27:20,952 DEBUG   HandlerThread:9332 [system_info.py:__init__():26] System info init
+2024-10-11 12:27:20,952 DEBUG   HandlerThread:9332 [system_info.py:__init__():41] System info init done
+2024-10-11 12:27:20,952 INFO    HandlerThread:9332 [system_monitor.py:start():194] Starting system monitor
+2024-10-11 12:27:20,952 INFO    SystemMonitor:9332 [system_monitor.py:_start():158] Starting system asset monitoring threads
+2024-10-11 12:27:20,952 INFO    HandlerThread:9332 [system_monitor.py:probe():214] Collecting system info
+2024-10-11 12:27:20,952 INFO    SystemMonitor:9332 [interfaces.py:start():188] Started cpu monitoring
+2024-10-11 12:27:20,952 INFO    SystemMonitor:9332 [interfaces.py:start():188] Started disk monitoring
+2024-10-11 12:27:20,952 INFO    SystemMonitor:9332 [interfaces.py:start():188] Started gpu monitoring
+2024-10-11 12:27:20,952 INFO    SystemMonitor:9332 [interfaces.py:start():188] Started memory monitoring
+2024-10-11 12:27:20,969 INFO    SystemMonitor:9332 [interfaces.py:start():188] Started network monitoring
+2024-10-11 12:27:20,969 DEBUG   HandlerThread:9332 [system_info.py:probe():152] Probing system
+2024-10-11 12:27:20,969 DEBUG   HandlerThread:9332 [system_info.py:_probe_git():137] Probing git
+2024-10-11 12:27:20,986 ERROR   gpu       :9332 [interfaces.py:monitor():142] Failed to sample metric: Not Supported
+2024-10-11 12:27:20,986 ERROR   gpu       :9332 [interfaces.py:monitor():142] Failed to sample metric: Not Supported
+2024-10-11 12:27:21,053 DEBUG   HandlerThread:9332 [system_info.py:_probe_git():145] Probing git done
+2024-10-11 12:27:21,053 DEBUG   HandlerThread:9332 [system_info.py:probe():200] Probing system done
+2024-10-11 12:27:21,053 DEBUG   HandlerThread:9332 [system_monitor.py:probe():223] {'os': 'Windows-10-10.0.21996-SP0', 'python': '3.12.4', 'heartbeatAt': '2024-10-11T06:57:20.969117', 'startedAt': '2024-10-11T06:57:20.140535', 'docker': None, 'cuda': None, 'args': (), 'state': 'running', 'program': 'c:\\harddrivebackup\\IIITH\\5th sem\\SMAI\\Assignments\\smai-m24-assignments-vishnusaireddy502\\assignments\\3\\a3.py', 'codePathLocal': 'assignments\\3\\a3.py', 'codePath': 'assignments\\3\\a3.py', 'git': {'remote': 'https://github.com/smai-monsoon-24/smai-m24-assignments-vishnusaireddy502.git', 'commit': '12a74f91e35727c8b89f2c7fb54c30d957bc0a32'}, 'email': 'vishnusaireddy502@gmail.com', 'root': 'C:/harddrivebackup/IIITH/5th sem/SMAI/Assignments/smai-m24-assignments-vishnusaireddy502', 'host': 'DESKTOP-3KV9S1M', 'username': '9490214654', 'executable': 'C:\\Users\\91949\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'cpu_count': 4, 'cpu_count_logical': 8, 'cpu_freq': {'current': 2304.0, 'min': 0.0, 'max': 2304.0}, 'cpu_freq_per_core': [{'current': 2304.0, 'min': 0.0, 'max': 2304.0}], 'disk': {'/': {'total': 221.01855087280273, 'used': 161.3296127319336}}, 'gpu': 'NVIDIA GeForce GTX 1050', 'gpu_count': 1, 'gpu_devices': [{'name': 'NVIDIA GeForce GTX 1050', 'memory_total': 4294967296}], 'memory': {'total': 7.85205078125}}
+2024-10-11 12:27:21,053 INFO    HandlerThread:9332 [system_monitor.py:probe():224] Finished collecting system info
+2024-10-11 12:27:21,053 INFO    HandlerThread:9332 [system_monitor.py:probe():227] Publishing system info
+2024-10-11 12:27:21,053 INFO    HandlerThread:9332 [system_monitor.py:probe():229] Finished publishing system info
+2024-10-11 12:27:21,068 DEBUG   SenderThread:9332 [sender.py:send():391] send: files
+2024-10-11 12:27:21,068 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-metadata.json with policy now
+2024-10-11 12:27:21,251 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: python_packages
+2024-10-11 12:27:21,251 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: python_packages
+2024-10-11 12:27:21,251 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: stop_status
+2024-10-11 12:27:21,251 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: internal_messages
+2024-10-11 12:27:21,251 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: stop_status
+2024-10-11 12:27:21,702 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:21,836 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_created():271] file/dir created: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\wandb-metadata.json
+2024-10-11 12:27:21,836 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_created():271] file/dir created: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\requirements.txt
+2024-10-11 12:27:21,836 DEBUG   SenderThread:9332 [sender.py:send():391] send: telemetry
+2024-10-11 12:27:21,860 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:21,860 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:21,860 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:22,138 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:22,139 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:22,139 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:22,140 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:22,264 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: internal_messages
+2024-10-11 12:27:22,368 INFO    wandb-upload_0:9332 [upload_job.py:push():130] Uploaded file C:\Users\91949\AppData\Local\Temp\tmpia7vpn9bwandb\m156zx7u-wandb-metadata.json
+2024-10-11 12:27:22,531 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:22,546 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:22,546 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:22,546 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:22,842 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_created():271] file/dir created: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\output.log
+2024-10-11 12:27:22,842 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_created():271] file/dir created: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\wandb-summary.json
+2024-10-11 12:27:22,916 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:22,916 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:22,916 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:22,916 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:23,008 ERROR   gpu       :9332 [interfaces.py:monitor():142] Failed to sample metric: Not Supported
+2024-10-11 12:27:23,008 ERROR   gpu       :9332 [interfaces.py:monitor():142] Failed to sample metric: Not Supported
+2024-10-11 12:27:23,271 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: internal_messages
+2024-10-11 12:27:23,286 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:23,286 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:23,286 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:23,286 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:23,529 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:23,529 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:23,529 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:23,529 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:23,851 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_modified():288] file/dir modified: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\wandb-summary.json
+2024-10-11 12:27:23,920 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:23,921 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:23,921 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:23,921 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:24,271 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:24,271 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:24,271 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:24,271 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:24,287 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: internal_messages
+2024-10-11 12:27:24,638 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:24,653 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:24,653 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:24,654 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:24,854 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_modified():288] file/dir modified: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\output.log
+2024-10-11 12:27:24,854 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_modified():288] file/dir modified: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\wandb-summary.json
+2024-10-11 12:27:25,025 ERROR   gpu       :9332 [interfaces.py:monitor():142] Failed to sample metric: Not Supported
+2024-10-11 12:27:25,025 ERROR   gpu       :9332 [interfaces.py:monitor():142] Failed to sample metric: Not Supported
+2024-10-11 12:27:25,171 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: status_report
+2024-10-11 12:27:25,305 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: internal_messages
+2024-10-11 12:27:26,339 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: internal_messages
+2024-10-11 12:27:26,872 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_modified():288] file/dir modified: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\output.log
+2024-10-11 12:27:27,044 ERROR   gpu       :9332 [interfaces.py:monitor():142] Failed to sample metric: Not Supported
+2024-10-11 12:27:27,044 ERROR   gpu       :9332 [interfaces.py:monitor():142] Failed to sample metric: Not Supported
+2024-10-11 12:27:27,356 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: internal_messages
+2024-10-11 12:27:28,391 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: internal_messages
+2024-10-11 12:27:28,875 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_modified():288] file/dir modified: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\output.log
+2024-10-11 12:27:29,058 ERROR   gpu       :9332 [interfaces.py:monitor():142] Failed to sample metric: Not Supported
+2024-10-11 12:27:29,058 ERROR   gpu       :9332 [interfaces.py:monitor():142] Failed to sample metric: Not Supported
+2024-10-11 12:27:29,440 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: internal_messages
+2024-10-11 12:27:30,192 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: status_report
+2024-10-11 12:27:30,492 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: internal_messages
+2024-10-11 12:27:30,876 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_modified():288] file/dir modified: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\output.log
+2024-10-11 12:27:31,047 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:31,048 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:31,049 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:31,050 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:31,051 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:31,051 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:31,052 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: partial_history
+2024-10-11 12:27:31,052 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:31,052 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:31,052 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:31,052 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:31,052 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:31,052 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:31,052 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:31,052 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:31,052 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:31,052 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:31,052 DEBUG   SenderThread:9332 [sender.py:send():391] send: history
+2024-10-11 12:27:31,052 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: summary_record
+2024-10-11 12:27:31,058 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:31,058 DEBUG   SenderThread:9332 [sender.py:send():391] send: exit
+2024-10-11 12:27:31,058 INFO    SenderThread:9332 [sender.py:send_exit():598] handling exit code: 0
+2024-10-11 12:27:31,058 INFO    SenderThread:9332 [sender.py:send_exit():600] handling runtime: 10
+2024-10-11 12:27:31,059 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:31,060 INFO    SenderThread:9332 [sender.py:send_exit():606] send defer
+2024-10-11 12:27:31,060 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:31,060 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 0
+2024-10-11 12:27:31,060 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:31,060 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 0
+2024-10-11 12:27:31,060 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 1
+2024-10-11 12:27:31,060 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:31,060 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 1
+2024-10-11 12:27:31,060 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:31,060 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 1
+2024-10-11 12:27:31,060 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 2
+2024-10-11 12:27:31,060 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:31,060 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 2
+2024-10-11 12:27:31,060 INFO    HandlerThread:9332 [system_monitor.py:finish():203] Stopping system monitor
+2024-10-11 12:27:31,075 DEBUG   SystemMonitor:9332 [system_monitor.py:_start():172] Starting system metrics aggregation loop
+2024-10-11 12:27:31,075 INFO    HandlerThread:9332 [interfaces.py:finish():200] Joined cpu monitor
+2024-10-11 12:27:31,082 DEBUG   SystemMonitor:9332 [system_monitor.py:_start():179] Finished system metrics aggregation loop
+2024-10-11 12:27:31,083 INFO    HandlerThread:9332 [interfaces.py:finish():200] Joined disk monitor
+2024-10-11 12:27:31,083 DEBUG   SystemMonitor:9332 [system_monitor.py:_start():183] Publishing last batch of metrics
+2024-10-11 12:27:31,093 ERROR   gpu       :9332 [interfaces.py:aggregate():159] Failed to serialize metric: division by zero
+2024-10-11 12:27:31,093 INFO    HandlerThread:9332 [interfaces.py:finish():200] Joined gpu monitor
+2024-10-11 12:27:31,093 INFO    HandlerThread:9332 [interfaces.py:finish():200] Joined memory monitor
+2024-10-11 12:27:31,093 INFO    HandlerThread:9332 [interfaces.py:finish():200] Joined network monitor
+2024-10-11 12:27:31,093 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:31,093 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 2
+2024-10-11 12:27:31,093 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 3
+2024-10-11 12:27:31,093 DEBUG   SenderThread:9332 [sender.py:send():391] send: stats
+2024-10-11 12:27:31,093 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:31,093 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 3
+2024-10-11 12:27:31,093 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:31,093 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 3
+2024-10-11 12:27:31,093 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 4
+2024-10-11 12:27:31,093 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:31,093 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 4
+2024-10-11 12:27:31,093 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:31,093 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 4
+2024-10-11 12:27:31,093 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 5
+2024-10-11 12:27:31,093 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:31,093 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 5
+2024-10-11 12:27:31,093 DEBUG   SenderThread:9332 [sender.py:send():391] send: summary
+2024-10-11 12:27:31,108 INFO    SenderThread:9332 [sender.py:_save_file():1466] saving file wandb-summary.json with policy end
+2024-10-11 12:27:31,108 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:31,108 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 5
+2024-10-11 12:27:31,108 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 6
+2024-10-11 12:27:31,108 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:31,108 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 6
+2024-10-11 12:27:31,109 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:31,109 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 6
+2024-10-11 12:27:31,110 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: status_report
+2024-10-11 12:27:31,392 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 7
+2024-10-11 12:27:31,392 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:31,392 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 7
+2024-10-11 12:27:31,392 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:31,392 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 7
+2024-10-11 12:27:31,878 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_modified():288] file/dir modified: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\config.yaml
+2024-10-11 12:27:31,878 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_modified():288] file/dir modified: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\wandb-summary.json
+2024-10-11 12:27:31,893 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 8
+2024-10-11 12:27:31,895 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:31,895 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 8
+2024-10-11 12:27:31,895 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:31,895 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 8
+2024-10-11 12:27:31,895 INFO    SenderThread:9332 [job_builder.py:build():443] Attempting to build job artifact
+2024-10-11 12:27:31,895 INFO    SenderThread:9332 [job_builder.py:_get_source_type():572] is repo sourced job
+2024-10-11 12:27:31,926 INFO    SenderThread:9332 [job_builder.py:build():548] adding wandb-job metadata file
+2024-10-11 12:27:31,951 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 9
+2024-10-11 12:27:31,951 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:31,951 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 9
+2024-10-11 12:27:31,951 DEBUG   SenderThread:9332 [sender.py:send():391] send: artifact
+2024-10-11 12:27:32,060 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: poll_exit
+2024-10-11 12:27:32,879 INFO    Thread-16 :9332 [dir_watcher.py:_on_file_modified():288] file/dir modified: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\output.log
+2024-10-11 12:27:33,275 INFO    SenderThread:9332 [sender.py:send_artifact():1549] sent artifact job-https___github.com_smai-monsoon-24_smai-m24-assignments-vishnusaireddy502.git_assignments_3_a3.py - {'id': 'QXJ0aWZhY3Q6MTI2ODUwNTMxNQ==', 'state': 'COMMITTED', 'artifactSequence': {'id': 'QXJ0aWZhY3RDb2xsZWN0aW9uOjQ2Nzk2MTczMA==', 'latestArtifact': {'id': 'QXJ0aWZhY3Q6MTI2ODUwNTMxNQ==', 'versionIndex': 1}}}
+2024-10-11 12:27:33,275 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:33,275 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 9
+2024-10-11 12:27:33,275 INFO    SenderThread:9332 [dir_watcher.py:finish():358] shutting down directory watcher
+2024-10-11 12:27:33,885 INFO    SenderThread:9332 [dir_watcher.py:finish():388] scan: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files
+2024-10-11 12:27:33,885 INFO    SenderThread:9332 [dir_watcher.py:finish():402] scan save: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\config.yaml config.yaml
+2024-10-11 12:27:33,885 INFO    SenderThread:9332 [dir_watcher.py:finish():402] scan save: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\output.log output.log
+2024-10-11 12:27:33,885 INFO    SenderThread:9332 [dir_watcher.py:finish():402] scan save: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\requirements.txt requirements.txt
+2024-10-11 12:27:33,885 INFO    SenderThread:9332 [dir_watcher.py:finish():402] scan save: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\wandb-metadata.json wandb-metadata.json
+2024-10-11 12:27:33,885 INFO    SenderThread:9332 [dir_watcher.py:finish():402] scan save: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\wandb-summary.json wandb-summary.json
+2024-10-11 12:27:33,885 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 10
+2024-10-11 12:27:33,885 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: poll_exit
+2024-10-11 12:27:33,885 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:33,885 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 10
+2024-10-11 12:27:33,900 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:33,900 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 10
+2024-10-11 12:27:33,900 INFO    SenderThread:9332 [file_pusher.py:finish():169] shutting down file pusher
+2024-10-11 12:27:34,075 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: poll_exit
+2024-10-11 12:27:34,075 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: poll_exit
+2024-10-11 12:27:34,592 INFO    wandb-upload_0:9332 [upload_job.py:push():130] Uploaded file C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\config.yaml
+2024-10-11 12:27:34,592 INFO    wandb-upload_1:9332 [upload_job.py:push():130] Uploaded file C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\output.log
+2024-10-11 12:27:34,655 INFO    wandb-upload_3:9332 [upload_job.py:push():130] Uploaded file C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\wandb-summary.json
+2024-10-11 12:27:34,670 INFO    wandb-upload_2:9332 [upload_job.py:push():130] Uploaded file C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\files\requirements.txt
+2024-10-11 12:27:34,877 INFO    Thread-15 (_thread_body):9332 [sender.py:transition_state():626] send defer: 11
+2024-10-11 12:27:34,877 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:34,877 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 11
+2024-10-11 12:27:34,877 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:34,877 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 11
+2024-10-11 12:27:34,877 INFO    SenderThread:9332 [file_pusher.py:join():175] waiting for file pusher
+2024-10-11 12:27:34,877 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 12
+2024-10-11 12:27:34,877 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:34,877 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 12
+2024-10-11 12:27:34,877 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:34,877 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 12
+2024-10-11 12:27:34,877 INFO    SenderThread:9332 [file_stream.py:finish():601] file stream finish called
+2024-10-11 12:27:35,094 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: poll_exit
+2024-10-11 12:27:35,212 INFO    SenderThread:9332 [file_stream.py:finish():605] file stream finish is done
+2024-10-11 12:27:35,212 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 13
+2024-10-11 12:27:35,227 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: poll_exit
+2024-10-11 12:27:35,227 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:35,227 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 13
+2024-10-11 12:27:35,227 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:35,227 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 13
+2024-10-11 12:27:35,227 INFO    SenderThread:9332 [sender.py:transition_state():626] send defer: 14
+2024-10-11 12:27:35,227 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: defer
+2024-10-11 12:27:35,227 INFO    HandlerThread:9332 [handler.py:handle_request_defer():184] handle defer: 14
+2024-10-11 12:27:35,227 DEBUG   SenderThread:9332 [sender.py:send():391] send: final
+2024-10-11 12:27:35,227 DEBUG   SenderThread:9332 [sender.py:send():391] send: footer
+2024-10-11 12:27:35,227 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: defer
+2024-10-11 12:27:35,227 INFO    SenderThread:9332 [sender.py:send_request_defer():622] handle sender defer: 14
+2024-10-11 12:27:35,227 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: poll_exit
+2024-10-11 12:27:35,227 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: server_info
+2024-10-11 12:27:35,227 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: poll_exit
+2024-10-11 12:27:35,227 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: get_summary
+2024-10-11 12:27:35,227 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: sampled_history
+2024-10-11 12:27:35,227 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: internal_messages
+2024-10-11 12:27:35,227 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: poll_exit
+2024-10-11 12:27:35,227 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: server_info
+2024-10-11 12:27:35,489 DEBUG   SenderThread:9332 [sender.py:send_request():418] send_request: poll_exit
+2024-10-11 12:27:35,490 INFO    MainThread:9332 [wandb_run.py:_footer_history_summary_info():4076] rendering history
+2024-10-11 12:27:35,490 INFO    MainThread:9332 [wandb_run.py:_footer_history_summary_info():4108] rendering summary
+2024-10-11 12:27:35,492 INFO    MainThread:9332 [wandb_run.py:_footer_sync_info():4035] logging synced files
+2024-10-11 12:27:35,493 DEBUG   HandlerThread:9332 [handler.py:handle_request():158] handle_request: shutdown
+2024-10-11 12:27:35,493 INFO    HandlerThread:9332 [handler.py:finish():880] shutting down handler
+2024-10-11 12:27:36,246 INFO    WriterThread:9332 [datastore.py:close():296] close: C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241011_122720-qukkig4b\run-qukkig4b.wandb
+2024-10-11 12:27:36,496 INFO    SenderThread:9332 [sender.py:finish():1631] shutting down sender
+2024-10-11 12:27:36,496 INFO    SenderThread:9332 [file_pusher.py:finish():169] shutting down file pusher
+2024-10-11 12:27:36,497 INFO    SenderThread:9332 [file_pusher.py:join():175] waiting for file pusher

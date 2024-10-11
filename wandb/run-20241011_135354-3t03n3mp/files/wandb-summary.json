@@ -1,0 +1,1 @@
+{"learning_rate": 1e-05, "f1": 0.08733624449144659, "_timestamp": 1728635046.3699236, "_runtime": 11.40066647529602, "_step": 55, "precision": 0.08733624454144659, "recall": 0.08733624454144659, "accuracy": 0.6957787481804443, "activation": "sigmoid", "optimizer": "adam", "_wandb": {"runtime": 10}}

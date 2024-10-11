@@ -1,0 +1,11 @@
+X_test len: 914 914
+TP: 148 FP: 81 TN: 1064 FN: 81
+Traceback (most recent call last):
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 325, in <module>
+    hyper_parametre_turning(data)
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 273, in hyper_parametre_turning
+    wandb_log_metrics(wandb, f1, precision, recall, accuracy, hyperparameters = lr, name='learning_rate')
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 210, in wandb_log_metrics
+    wandb.log({'f1': f1, 'precision': precision, 'recall': recall, 'accuracy': accuracy, 'hyperparameters': hyperparameters, 'name' : metrics})
+                                                                                                                                      ^^^^^^^
+NameError: name 'metrics' is not defined

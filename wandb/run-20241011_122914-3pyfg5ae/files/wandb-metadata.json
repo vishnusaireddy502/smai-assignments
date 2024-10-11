@@ -1,0 +1,53 @@
+{
+    "os": "Windows-10-10.0.21996-SP0",
+    "python": "3.12.4",
+    "heartbeatAt": "2024-10-11T06:59:15.271352",
+    "startedAt": "2024-10-11T06:59:14.371274",
+    "docker": null,
+    "cuda": null,
+    "args": [],
+    "state": "running",
+    "program": "c:\\harddrivebackup\\IIITH\\5th sem\\SMAI\\Assignments\\smai-m24-assignments-vishnusaireddy502\\assignments\\3\\a3.py",
+    "codePathLocal": "assignments\\3\\a3.py",
+    "codePath": "assignments\\3\\a3.py",
+    "git": {
+        "remote": "https://github.com/smai-monsoon-24/smai-m24-assignments-vishnusaireddy502.git",
+        "commit": "12a74f91e35727c8b89f2c7fb54c30d957bc0a32"
+    },
+    "email": "vishnusaireddy502@gmail.com",
+    "root": "C:/harddrivebackup/IIITH/5th sem/SMAI/Assignments/smai-m24-assignments-vishnusaireddy502",
+    "host": "DESKTOP-3KV9S1M",
+    "username": "9490214654",
+    "executable": "C:\\Users\\91949\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "cpu_count": 4,
+    "cpu_count_logical": 8,
+    "cpu_freq": {
+        "current": 2304.0,
+        "min": 0.0,
+        "max": 2304.0
+    },
+    "cpu_freq_per_core": [
+        {
+            "current": 2304.0,
+            "min": 0.0,
+            "max": 2304.0
+        }
+    ],
+    "disk": {
+        "/": {
+            "total": 221.01855087280273,
+            "used": 161.33116149902344
+        }
+    },
+    "gpu": "NVIDIA GeForce GTX 1050",
+    "gpu_count": 1,
+    "gpu_devices": [
+        {
+            "name": "NVIDIA GeForce GTX 1050",
+            "memory_total": 4294967296
+        }
+    ],
+    "memory": {
+        "total": 7.85205078125
+    }
+}

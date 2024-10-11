@@ -1,0 +1,19 @@
+X_test len: 914 914
+TP: 152 FP: 77 TN: 1068 FN: 77
+Traceback (most recent call last):
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 325, in <module>
+    hyper_parametre_turning(data)
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 273, in hyper_parametre_turning
+    wandb_log_metrics(wandb, f1, precision, recall, accuracy, hyperparameters = lr)
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 210, in wandb_log_metrics
+    wandb.log({'f1': f1, 'precision': precision, 'recall': recall, 'accuracy': accuracy, 'hyperparameters': hyperparameters}, name = 'metrics')
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\wandb_run.py", line 450, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\wandb_run.py", line 401, in wrapper_fn
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\wandb_run.py", line 391, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Run.log() got an unexpected keyword argument 'name'

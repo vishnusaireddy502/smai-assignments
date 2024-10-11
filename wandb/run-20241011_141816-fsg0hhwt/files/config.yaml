@@ -1,0 +1,367 @@
+wandb_version: 1
+
+learning_rate:
+  desc: null
+  value: 0.02
+architecture:
+  desc: null
+  value: MLP
+dataset:
+  desc: null
+  value: WineQT
+epochs:
+  desc: null
+  value: 100
+hidden_layers:
+  desc: null
+  value: 2
+neurons_per_layer:
+  desc: null
+  value:
+  - 10
+  - 20
+batch_size:
+  desc: null
+  value: 32
+_wandb:
+  desc: null
+  value:
+    python_version: 3.12.4
+    cli_version: 0.17.7
+    is_jupyter_run: false
+    is_kaggle_kernel: false
+    start_time: 1728636496
+    t:
+      1:
+      - 55
+      2:
+      - 55
+      3:
+      - 16
+      - 23
+      4: 3.12.4
+      5: 0.17.7
+      8:
+      - 3
+      - 5
+      13: windows-amd64
+    visualize:
+      learning_rate_barchart_0.1:
+        panel_type: Vega2
+        panel_config:
+          panelDefId: wandb/bar/v0
+          fieldSettings:
+            label: Metric
+            value: Value
+          stringSettings:
+            title: Learning_rate - 0.1
+          transform:
+            name: tableWithLeafColNames
+          userQuery:
+            queryFields:
+            - name: runSets
+              args:
+              - name: runSets
+                value: ${runSets}
+              fields:
+              - name: id
+                fields: []
+              - name: name
+                fields: []
+              - name: _defaultColorIndex
+                fields: []
+              - name: summaryTable
+                args:
+                - name: tableKey
+                  value: learning_rate_barchart_0.1_table
+                fields: []
+      learning_rate_barchart_0.01:
+        panel_type: Vega2
+        panel_config:
+          panelDefId: wandb/bar/v0
+          fieldSettings:
+            label: Metric
+            value: Value
+          stringSettings:
+            title: Learning_rate - 0.01
+          transform:
+            name: tableWithLeafColNames
+          userQuery:
+            queryFields:
+            - name: runSets
+              args:
+              - name: runSets
+                value: ${runSets}
+              fields:
+              - name: id
+                fields: []
+              - name: name
+                fields: []
+              - name: _defaultColorIndex
+                fields: []
+              - name: summaryTable
+                args:
+                - name: tableKey
+                  value: learning_rate_barchart_0.01_table
+                fields: []
+      learning_rate_barchart_0.001:
+        panel_type: Vega2
+        panel_config:
+          panelDefId: wandb/bar/v0
+          fieldSettings:
+            label: Metric
+            value: Value
+          stringSettings:
+            title: Learning_rate - 0.001
+          transform:
+            name: tableWithLeafColNames
+          userQuery:
+            queryFields:
+            - name: runSets
+              args:
+              - name: runSets
+                value: ${runSets}
+              fields:
+              - name: id
+                fields: []
+              - name: name
+                fields: []
+              - name: _defaultColorIndex
+                fields: []
+              - name: summaryTable
+                args:
+                - name: tableKey
+                  value: learning_rate_barchart_0.001_table
+                fields: []
+      learning_rate_barchart_0.0001:
+        panel_type: Vega2
+        panel_config:
+          panelDefId: wandb/bar/v0
+          fieldSettings:
+            label: Metric
+            value: Value
+          stringSettings:
+            title: Learning_rate - 0.0001
+          transform:
+            name: tableWithLeafColNames
+          userQuery:
+            queryFields:
+            - name: runSets
+              args:
+              - name: runSets
+                value: ${runSets}
+              fields:
+              - name: id
+                fields: []
+              - name: name
+                fields: []
+              - name: _defaultColorIndex
+                fields: []
+              - name: summaryTable
+                args:
+                - name: tableKey
+                  value: learning_rate_barchart_0.0001_table
+                fields: []
+      learning_rate_barchart_1e-05:
+        panel_type: Vega2
+        panel_config:
+          panelDefId: wandb/bar/v0
+          fieldSettings:
+            label: Metric
+            value: Value
+          stringSettings:
+            title: Learning_rate - 1e-05
+          transform:
+            name: tableWithLeafColNames
+          userQuery:
+            queryFields:
+            - name: runSets
+              args:
+              - name: runSets
+                value: ${runSets}
+              fields:
+              - name: id
+                fields: []
+              - name: name
+                fields: []
+              - name: _defaultColorIndex
+                fields: []
+              - name: summaryTable
+                args:
+                - name: tableKey
+                  value: learning_rate_barchart_1e-05_table
+                fields: []
+      activation_barchart_relu:
+        panel_type: Vega2
+        panel_config:
+          panelDefId: wandb/bar/v0
+          fieldSettings:
+            label: Metric
+            value: Value
+          stringSettings:
+            title: Activation - relu
+          transform:
+            name: tableWithLeafColNames
+          userQuery:
+            queryFields:
+            - name: runSets
+              args:
+              - name: runSets
+                value: ${runSets}
+              fields:
+              - name: id
+                fields: []
+              - name: name
+                fields: []
+              - name: _defaultColorIndex
+                fields: []
+              - name: summaryTable
+                args:
+                - name: tableKey
+                  value: activation_barchart_relu_table
+                fields: []
+      activation_barchart_tanh:
+        panel_type: Vega2
+        panel_config:
+          panelDefId: wandb/bar/v0
+          fieldSettings:
+            label: Metric
+            value: Value
+          stringSettings:
+            title: Activation - tanh
+          transform:
+            name: tableWithLeafColNames
+          userQuery:
+            queryFields:
+            - name: runSets
+              args:
+              - name: runSets
+                value: ${runSets}
+              fields:
+              - name: id
+                fields: []
+              - name: name
+                fields: []
+              - name: _defaultColorIndex
+                fields: []
+              - name: summaryTable
+                args:
+                - name: tableKey
+                  value: activation_barchart_tanh_table
+                fields: []
+      activation_barchart_sigmoid:
+        panel_type: Vega2
+        panel_config:
+          panelDefId: wandb/bar/v0
+          fieldSettings:
+            label: Metric
+            value: Value
+          stringSettings:
+            title: Activation - sigmoid
+          transform:
+            name: tableWithLeafColNames
+          userQuery:
+            queryFields:
+            - name: runSets
+              args:
+              - name: runSets
+                value: ${runSets}
+              fields:
+              - name: id
+                fields: []
+              - name: name
+                fields: []
+              - name: _defaultColorIndex
+                fields: []
+              - name: summaryTable
+                args:
+                - name: tableKey
+                  value: activation_barchart_sigmoid_table
+                fields: []
+      optimizer_barchart_mini-batch:
+        panel_type: Vega2
+        panel_config:
+          panelDefId: wandb/bar/v0
+          fieldSettings:
+            label: Metric
+            value: Value
+          stringSettings:
+            title: Optimizer - mini-batch
+          transform:
+            name: tableWithLeafColNames
+          userQuery:
+            queryFields:
+            - name: runSets
+              args:
+              - name: runSets
+                value: ${runSets}
+              fields:
+              - name: id
+                fields: []
+              - name: name
+                fields: []
+              - name: _defaultColorIndex
+                fields: []
+              - name: summaryTable
+                args:
+                - name: tableKey
+                  value: optimizer_barchart_mini-batch_table
+                fields: []
+      optimizer_barchart_sgd:
+        panel_type: Vega2
+        panel_config:
+          panelDefId: wandb/bar/v0
+          fieldSettings:
+            label: Metric
+            value: Value
+          stringSettings:
+            title: Optimizer - sgd
+          transform:
+            name: tableWithLeafColNames
+          userQuery:
+            queryFields:
+            - name: runSets
+              args:
+              - name: runSets
+                value: ${runSets}
+              fields:
+              - name: id
+                fields: []
+              - name: name
+                fields: []
+              - name: _defaultColorIndex
+                fields: []
+              - name: summaryTable
+                args:
+                - name: tableKey
+                  value: optimizer_barchart_sgd_table
+                fields: []
+      optimizer_barchart_batch:
+        panel_type: Vega2
+        panel_config:
+          panelDefId: wandb/bar/v0
+          fieldSettings:
+            label: Metric
+            value: Value
+          stringSettings:
+            title: Optimizer - batch
+          transform:
+            name: tableWithLeafColNames
+          userQuery:
+            queryFields:
+            - name: runSets
+              args:
+              - name: runSets
+                value: ${runSets}
+              fields:
+              - name: id
+                fields: []
+              - name: name
+                fields: []
+              - name: _defaultColorIndex
+                fields: []
+              - name: summaryTable
+                args:
+                - name: tableKey
+                  value: optimizer_barchart_batch_table
+                fields: []

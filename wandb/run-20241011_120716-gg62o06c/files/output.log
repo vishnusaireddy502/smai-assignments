@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 309, in <module>
+    hyper_parametre_turning(data)
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\a3.py", line 228, in hyper_parametre_turning
+    X = X[0:len(X)*0.8]
+        ~^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\frame.py", line 4085, in __getitem__
+    return self._getitem_slice(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\generic.py", line 4349, in _getitem_slice
+    slobj = self.index._convert_slice_indexer(key, kind="getitem")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 4249, in _convert_slice_indexer
+    self._validate_indexer("slice", key.stop, "getitem")
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 6697, in _validate_indexer
+    self._raise_invalid_indexer(form, key)
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 4301, in _raise_invalid_indexer
+    raise TypeError(msg)
+TypeError: cannot do slice indexing on RangeIndex with these indexers [914.4000000000001] of type float
