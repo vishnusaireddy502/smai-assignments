@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 class MLP:
-    def __init__(self, lr = 0.01, activation = 'sigmoid', optimizer = 'sgd', hidden_layers = 2, neurons_per_layer = [10, 10], batch_size = 32, epochs = 100, classification = True):
+    def __init__(self, lr = 0.01, activation = 'sigmoid', optimizer = 'sgd', hidden_layers = 2, neurons_per_layer = [10, 10], batch_size = 32, epochs = 100, classification = True, multilabel = False):
         self.lr = lr
         self.activation = activation
         self.optimizer = optimizer
@@ -13,6 +13,7 @@ class MLP:
         self.batch_size = batch_size
         self.epochs = epochs
         self.classification = classification
+        self.multilabel = multilabel
     
     def init_weights(self, X, y, hidden_layers = 2, neurons_per_layer = [10,10]):
         """
@@ -108,8 +109,12 @@ class MLP:
                 self.raw_outputs.append( self.outputs[-1] @ self.model[i])
                 self.outputs.append(self.activation_fn(self.raw_outputs[-1]))
         if self.classification:
-            #soft max
-            self.outputs[-1] = np.exp(self.outputs[-1])/np.sum(np.exp(self.outputs[-1]), axis = 1, keepdims=True)
+            
+            if self.multilabel:
+                return self.outputs[-1]
+            else:
+                #soft max
+                self.outputs[-1] = np.exp(self.outputs[-1])/np.sum(np.exp(self.outputs[-1]), axis = 1, keepdims=True)
         return self.outputs[-1]
 
     def backward(self, X, y):

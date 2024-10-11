@@ -452,6 +452,7 @@ def q2_5(data):
     
 # Run the test with the dataset
 data = pd.read_csv(r'C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\data\external\WineQT.csv')
+# ad_data = pd.read_csv(r'C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\data\external\advertisement.csv')
 # mlp_test(data)
-# eval_single_label(data)
-q2_5(data)
+eval_single_label(data)
+# describe_data(ad_data)
