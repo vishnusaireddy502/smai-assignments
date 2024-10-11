@@ -259,12 +259,12 @@ class MLP:
         self.model = []
         for i in range(hidden_layers + 1):
             if i == 0:
-                self.model.append(np.random.randn(X.shape[1], neurons_per_layer[i])/np.sqrt(X.shape[1]))
+                self.model.append((np.random.randn(X.shape[1], neurons_per_layer[i])/np.sqrt(X.shape[1])).astype(np.longdouble))
             elif i == hidden_layers :
-                self.model.append(np.random.randn(neurons_per_layer[i-1], y.shape[1])/np.sqrt(neurons_per_layer[i-1]))
+                self.model.append((np.random.randn(neurons_per_layer[i-1], y.shape[1])/np.sqrt(neurons_per_layer[i-1])).astype(np.longdouble))
                 
             else:
-                self.model.append(np.random.randn(neurons_per_layer[i-1], neurons_per_layer[i])/np.sqrt(neurons_per_layer[i-1]))
+                self.model.append((np.random.randn(neurons_per_layer[i-1], neurons_per_layer[i])/np.sqrt(neurons_per_layer[i-1])).astype(np.longdouble))
             # print(f"Shape of model[{i}]: ", self.model[i].shape)
         # self.model = np.array(self.model)
     

@@ -36,12 +36,12 @@ class MLP:
         self.model = []
         for i in range(hidden_layers + 1):
             if i == 0:
-                self.model.append(np.random.randn(X.shape[1], neurons_per_layer[i])/np.sqrt(X.shape[1]))
+                self.model.append((np.random.randn(X.shape[1], neurons_per_layer[i])/np.sqrt(X.shape[1])).astype(np.longdouble))
             elif i == hidden_layers :
-                self.model.append(np.random.randn(neurons_per_layer[i-1], y.shape[1])/np.sqrt(neurons_per_layer[i-1]))
+                self.model.append((np.random.randn(neurons_per_layer[i-1], y.shape[1])/np.sqrt(neurons_per_layer[i-1])).astype(np.longdouble))
                 
             else:
-                self.model.append(np.random.randn(neurons_per_layer[i-1], neurons_per_layer[i])/np.sqrt(neurons_per_layer[i-1]))
+                self.model.append((np.random.randn(neurons_per_layer[i-1], neurons_per_layer[i])/np.sqrt(neurons_per_layer[i-1])).astype(np.longdouble))
             # print(f"Shape of model[{i}]: ", self.model[i].shape)
         # self.model = np.array(self.model)
     
@@ -174,7 +174,7 @@ class MLP:
             return np.maximum(0, x)
 
         elif self.activation == 'tanh':
-            return 1.7159 * np.tanh(2/3 * x)
+            return np.clip(np.tanh(x), -1, 1)
         else:
             return x
     
@@ -186,7 +186,7 @@ class MLP:
             return 1 * (z > 0)
 
         elif self.activation == 'tanh':
-            return 1.14393 * (1 - np.tanh(2/3 * z) ** 2)
+            return np.clip((1 - np.tanh(z) ** 2), 1e-10, 1e10)
 
         else:
             return z
@@ -228,7 +228,7 @@ class MLP:
                     #     min = self.cost_fn(X_batch, y_batch)
                     # if self.cost_fn(X_batch, y_batch) > max:
                     #     max = self.cost_fn(X_batch, y_batch)
-                    print(f'Epoch: {epoch} Loss: {self.cost_fn(X_batch, y_batch)}')
+                    # print(f'Epoch: {epoch} Loss: {self.cost_fn(X_batch, y_batch)}')
             # print(f'Min: {min} Max: {max}')
 
         elif self.optimizer == 'batch':
@@ -280,9 +280,32 @@ class MLP:
 
         print("Checking the gradients")
         for i in range(self.hidden_layers):
-            print(np.allclose(gradients[i], self.dJdW[i], atol = 1))
+            print(np.allclose(gradients[i], self.dJdW[i], atol = 1e-1))
         
 import pandas as pd
+# F1, Precision, Recall, Accuracy
+
+def calculate_metrics(y_true, y_pred):
+    tp = 0
+    fp = 0
+    tn = 0
+    fn = 0
+    for i in range(y_true.shape[0]):
+        for j in range(y_true.shape[1]):
+            if y_true[i,j] == 1 and y_pred[i,j] == 1:
+                tp += 1
+            elif y_true[i,j] == 0 and y_pred[i, j] == 1:
+                fp += 1
+            elif y_true[i, j] == 1 and y_pred[i, j] == 0:
+                fn += 1
+            else:
+                tn += 1
+    print(f'TP: {tp} FP: {fp} TN: {tn} FN: {fn}')
+    precision = tp/(tp + fp + 1e-10)
+    recall = tp/(tp + fn + 1e-10)
+    f1 = 2*precision*recall/(precision + recall + 1e-10)
+    accuracy = (tp + tn)/(tp + tn + fp + fn + 1e-10)
+    return f1, precision, recall, accuracy
 
 def NormalizeAndStandardize(data):
     data = data.drop(columns=['Id'])
@@ -313,12 +336,31 @@ X = X.to_numpy()
 # y = y.to_numpy().reshape(-1, 1)
 y = y.to_numpy()
 
-mlp = MLP(lr = 0.01, activation = 'sigmoid', optimizer = 'mini-batch', hidden_layers = 3, neurons_per_layer = [10, 20, 10], batch_size = 32, epochs = 100, classification=True)
+mlp = MLP(lr = 1e-4, activation = 'tanh', optimizer = 'mini-batch', hidden_layers = 2, neurons_per_layer = [10, 20], batch_size = 32, epochs = 100, classification=True)
 mlp.fit(X, y)
 mlp.gradient_check(X, y)
 
 print('Predicting the values')
 
-print(mlp.predict(X[30:30+1]))
-print(y[30])
-print(mlp.cost_fn(X[30:31], y))
+y_pred = mlp.forward(X[30:35])
+# print(y_pred)
+# print(y[30:35])
+
+y_pred_temp = mlp.forward(X[30:35])
+# assign 0 to all values except the max value
+y_pred = np.zeros_like(y_pred_temp)
+y_pred[np.arange(len(y_pred_temp)), np.argmax(y_pred_temp, axis=1)] = 1
+
+y_true = y[30:35]
+y_true = np.where(y_true == True, 1, 0)
+
+print("y_pred_temp: ", y_pred_temp)
+print("y_pred: ", y_pred)
+print("y_true", y_true)
+
+
+f1, precision, recall, accuracy = calculate_metrics(y_true, y_pred)
+
+print(y_pred)
+print(y_true)
+print(f'F1: {f1} Precision: {precision} Recall: {recall} Accuracy: {accuracy}')
