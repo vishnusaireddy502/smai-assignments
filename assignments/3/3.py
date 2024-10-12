@@ -107,277 +107,125 @@ import wandb
 import wandb
 
 def tune_mlp_for_regression(train, test):
+    X_train = train.drop('MEDV', axis=1).to_numpy()
+    y_train = train['MEDV'].to_numpy().reshape(-1, 1)
+    X_test = test.drop('MEDV', axis=1).to_numpy()
+    y_test = test['MEDV'].to_numpy().reshape(-1, 1)
 
-    X_train = train.drop('MEDV', axis=1)
-    y_train = train['MEDV']
-
-    X_train = X_train.to_numpy()
-    y_train = y_train.to_numpy()
-    y_train = y_train.reshape(-1, 1)
-
-    X_test = test.drop('MEDV', axis=1)
-    y_test = test['MEDV']
-
-    X_test = X_test.to_numpy()
-    y_test = y_test.to_numpy()
-    y_test = y_test.reshape(-1, 1)
-
-    # Hyperparameters to tune one at a time
+    # Hyperparameters to tune
     lr = [1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
     activation = ['sigmoid', 'relu', 'tanh']
     optimizer = ['mini-batch', 'sgd', 'batch']
     hidden_layers = [1, 2, 3]
     neurons_per_layer = [[10], [10, 20], [10, 20, 30]]
 
-    # Fixed values for other hyperparameters while tuning each
+    # Fixed values for other hyperparameters
     fixed_activation = 'relu'
     fixed_optimizer = 'sgd'
     fixed_hidden_layers = 2
     fixed_neurons_per_layer = [10, 20]
 
+    import wandb
+import matplotlib.pyplot as plt
+import numpy as np
+
+def tune_mlp_for_regression(train, test):
+    X_train = train.drop('MEDV', axis=1).to_numpy()
+    y_train = train['MEDV'].to_numpy().reshape(-1, 1)
+    X_test = test.drop('MEDV', axis=1).to_numpy()
+    y_test = test['MEDV'].to_numpy().reshape(-1, 1)
+
+    # Hyperparameters to tune
+    lr = [1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
+    activation = ['sigmoid', 'relu', 'tanh']
+    optimizer = ['mini-batch', 'sgd', 'batch']
+    neurons_per_layer = [[10], [10, 20], [10, 20, 30]]  # This implicitly defines the number of hidden layers
+
+    # Fixed values for other hyperparameters
+    fixed_activation = 'relu'
+    fixed_optimizer = 'sgd'
+    fixed_neurons_per_layer = [10, 20]
+
+    def create_bar_chart(title, x_labels, mse, rmse, r_squared):
+        fig, ax = plt.subplots(figsize=(10, 6))
+        x = np.arange(len(x_labels))
+        width = 0.25
+
+        ax.bar(x - width, mse, width, label='MSE')
+        ax.bar(x, rmse, width, label='RMSE')
+        ax.bar(x + width, r_squared, width, label='R-squared')
+
+        ax.set_ylabel('Scores')
+        ax.set_title(title)
+        ax.set_xticks(x)
+        ax.set_xticklabels(x_labels)
+        ax.legend()
+
+        plt.tight_layout()
+        return fig
+
     # Tuning learning rate
+    lr_mse, lr_rmse, lr_r_squared = [], [], []
     for current_lr in lr:
-        # Initialize MLP model with current learning rate and fixed other parameters
-        model = mlp.MLP(lr=current_lr, 
-                        activation=fixed_activation, 
-                        optimizer=fixed_optimizer, 
-                        hidden_layers=fixed_hidden_layers, 
-                        neurons_per_layer=fixed_neurons_per_layer, 
+        model = mlp.MLP(lr=current_lr, activation=fixed_activation, optimizer=fixed_optimizer,
+                        neurons_per_layer=fixed_neurons_per_layer,
                         batch_size=32, epochs=100, classification=False)
-        
-        # Prepare data
-        X_train = train.drop('MEDV', axis=1).to_numpy()
-        y_train = train['MEDV'].to_numpy().reshape(-1, 1)
-        X_test = test.drop('MEDV', axis=1).to_numpy()
-        y_test = test['MEDV'].to_numpy().reshape(-1, 1)
-
-        # Train the model
         model.fit(X_train, y_train)
+        lr_mse.append(model.cost_fn(X_test, y_test))
+        lr_rmse.append(model.RMSE(X_test, y_test))
+        lr_r_squared.append(model.R_squared(X_test, y_test))
 
-        # Initialize wandb for logging
-        wandb.init(project='housing-regression',
-                   config={
-                       "learning_rate": current_lr,
-                       "activation": fixed_activation,
-                       "optimizer": fixed_optimizer,
-                       "hidden_layers": fixed_hidden_layers,
-                       "neurons_per_layer": fixed_neurons_per_layer,
-                       "batch_size": 32,
-                       "epochs": 100
-                   }, 
-                   name=f'tune-lr_{current_lr}')
-        
-        # Log metrics
-        metrics = {
-            'MSE': model.cost_fn(X_test, y_test), 
-            'RMSE': model.RMSE(X_test, y_test), 
-            'R-squared': model.R_squared(X_test, y_test)
-        }
-        wandb.log(metrics)
-        
-        # Finish the current run
-        wandb.finish()
-
-        # Output to console
-        print(f'lr: {current_lr}, MSE: {model.cost_fn}, RMSE: {model.RMSE}, R-squared: {model.R_squared}')
-
+    lr_chart = create_bar_chart('Learning Rate Tuning', lr, lr_mse, lr_rmse, lr_r_squared)
 
     # Tuning activation function
+    act_mse, act_rmse, act_r_squared = [], [], []
     for current_activation in activation:
-        # Initialize MLP model with current activation function and fixed other parameters
-        model = mlp.MLP(lr=1e-3,  # Fixed LR
-                        activation=current_activation, 
-                        optimizer=fixed_optimizer, 
-                        hidden_layers=fixed_hidden_layers, 
-                        neurons_per_layer=fixed_neurons_per_layer, 
+        model = mlp.MLP(lr=1e-3, activation=current_activation, optimizer=fixed_optimizer,
+                        neurons_per_layer=fixed_neurons_per_layer,
                         batch_size=32, epochs=100, classification=False)
-
-        # Train the model
         model.fit(X_train, y_train)
+        act_mse.append(model.cost_fn(X_test, y_test))
+        act_rmse.append(model.RMSE(X_test, y_test))
+        act_r_squared.append(model.R_squared(X_test, y_test))
 
-        # Initialize wandb for logging
-        wandb.init(project='housing-regression',
-                   config={
-                       "learning_rate": 1e-3,  # Fixed LR
-                       "activation": current_activation,
-                       "optimizer": fixed_optimizer,
-                       "hidden_layers": fixed_hidden_layers,
-                       "neurons_per_layer": fixed_neurons_per_layer,
-                       "batch_size": 32,
-                       "epochs": 100
-                   }, 
-                   name=f'tune-activation_{current_activation}')
-        
-        # Log metrics
-        metrics = {
-            'MSE': model.cost_fn(X_test, y_test), 
-            'RMSE': model.RMSE(X_test, y_test), 
-            'R-squared': model.R_squared(X_test, y_test)
-        }
-        wandb.log(metrics)
-        
-        # Finish the current run
-        wandb.finish()
-
-        # Output to console
-        print(f'activation: {current_activation}, MSE: {model.cost_fn}, RMSE: {model.RMSE}, R-squared: {model.R_squared}')
-
+    act_chart = create_bar_chart('Activation Function Tuning', activation, act_mse, act_rmse, act_r_squared)
 
     # Tuning optimizer
+    opt_mse, opt_rmse, opt_r_squared = [], [], []
     for current_optimizer in optimizer:
-        # Initialize MLP model with current optimizer and fixed other parameters
-        model = mlp.MLP(lr=1e-3,  # Fixed LR
-                        activation=fixed_activation, 
-                        optimizer=current_optimizer, 
-                        hidden_layers=fixed_hidden_layers, 
-                        neurons_per_layer=fixed_neurons_per_layer, 
+        model = mlp.MLP(lr=1e-3, activation=fixed_activation, optimizer=current_optimizer,
+                        neurons_per_layer=fixed_neurons_per_layer,
                         batch_size=32, epochs=100, classification=False)
-
-        # Train the model
         model.fit(X_train, y_train)
+        opt_mse.append(model.cost_fn(X_test, y_test))
+        opt_rmse.append(model.RMSE(X_test, y_test))
+        opt_r_squared.append(model.R_squared(X_test, y_test))
 
-        # Initialize wandb for logging
-        wandb.init(project='housing-regression',
-                   config={
-                       "learning_rate": 1e-3,  # Fixed LR
-                       "activation": fixed_activation,
-                       "optimizer": current_optimizer,
-                       "hidden_layers": fixed_hidden_layers,
-                       "neurons_per_layer": fixed_neurons_per_layer,
-                       "batch_size": 32,
-                       "epochs": 100
-                   }, 
-                   name=f'tune-optimizer_{current_optimizer}')
-        
-        # Log metrics
-        metrics = {
-            'MSE': model.cost_fn(X_test, y_test), 
-            'RMSE': model.RMSE(X_test, y_test), 
-            'R-squared': model.R_squared(X_test, y_test)
-        }
-        wandb.log(metrics)
-        
-        # Finish the current run
-        wandb.finish()
+    opt_chart = create_bar_chart('Optimizer Tuning', optimizer, opt_mse, opt_rmse, opt_r_squared)
 
-        # Output to console
-        print(f'optimizer: {current_optimizer}, MSE: {model.cost_fn}, RMSE: {model.RMSE}, R-squared: {model.R_squared}')
-
-
-    # Tuning number of hidden layers
-    for current_hidden_layers in hidden_layers:
-        # Initialize MLP model with current hidden layers and fixed other parameters
-        model = mlp.MLP(lr=1e-3,  # Fixed LR
-                        activation=fixed_activation, 
-                        optimizer=fixed_optimizer, 
-                        hidden_layers=current_hidden_layers, 
-                        neurons_per_layer=fixed_neurons_per_layer, 
-                        batch_size=32, epochs=100, classification=False)
-
-        # Train the model
-        model.fit(X_train, y_train)
-
-        # Initialize wandb for logging
-        wandb.init(project='housing-regression',
-                   config={
-                       "learning_rate": 1e-3,  # Fixed LR
-                       "activation": fixed_activation,
-                       "optimizer": fixed_optimizer,
-                       "hidden_layers": current_hidden_layers,
-                       "neurons_per_layer": fixed_neurons_per_layer,
-                       "batch_size": 32,
-                       "epochs": 100
-                   }, 
-                   name=f'tune-hidden_layers_{current_hidden_layers}')
-        
-        # Log metrics
-        metrics = {
-            'MSE': model.cost_fn(X_test, y_test), 
-            'RMSE': model.RMSE(X_test, y_test), 
-            'R-squared': model.R_squared(   X_test, y_test)
-        }
-        wandb.log(metrics)
-        
-        # Finish the current run
-        wandb.finish()
-
-        # Output to console
-        print(f'hidden_layers: {current_hidden_layers}, MSE: {model.cost_fn}, RMSE: {model.RMSE}, R-squared: {model.R_squared}')
-
-
-    # Tuning number of neurons per layer
+    # Tuning network architecture (combined hidden layers and neurons per layer)
+    arch_mse, arch_rmse, arch_r_squared = [], [], []
     for current_neurons_per_layer in neurons_per_layer:
-        # Initialize MLP model with current neurons per layer and fixed other parameters
-        model = mlp.MLP(lr=1e-3,  # Fixed LR
-                        activation=fixed_activation, 
-                        optimizer=fixed_optimizer, 
-                        hidden_layers=fixed_hidden_layers, 
-                        neurons_per_layer=current_neurons_per_layer, 
+        model = mlp.MLP(lr=1e-3, activation=fixed_activation, optimizer=fixed_optimizer,
+                        neurons_per_layer=current_neurons_per_layer,hidden_layers=len(current_neurons_per_layer),
                         batch_size=32, epochs=100, classification=False)
-
-        # Train the model
         model.fit(X_train, y_train)
+        arch_mse.append(model.cost_fn(X_test, y_test))
+        arch_rmse.append(model.RMSE(X_test, y_test))
+        arch_r_squared.append(model.R_squared(X_test, y_test))
 
-        # Initialize wandb for logging
-        wandb.init(project='housing-regression',
-                   config={
-                       "learning_rate": 1e-3,  # Fixed LR
-                       "activation": fixed_activation,
-                       "optimizer": fixed_optimizer,
-                       "hidden_layers": fixed_hidden_layers,
-                       "neurons_per_layer": current_neurons_per_layer,
-                       "batch_size": 32,
-                       "epochs": 100
-                   }, 
-                   name=f'tune-neurons_{current_neurons_per_layer}')
-        
-        # Log metrics
-        metrics = {
-            'MSE': model.cost_fn(X_test, y_test), 
-            'RMSE': model.RMSE(X_test, y_test), 
-            'R-squared': model.R_squared(X_test, y_test)
-        }
-        wandb.log(metrics)
-        
-        # Finish the current run
-        wandb.finish()
+    arch_labels = [f"{len(npl)} layers: {npl}" for npl in neurons_per_layer]
+    arch_chart = create_bar_chart('Network Architecture Tuning', arch_labels, arch_mse, arch_rmse, arch_r_squared)
 
-        # Output to console
-        print(f'neurons_per_layer: {current_neurons_per_layer}, MSE: {model.cost_fn}, RMSE: {model.RMSE}, R-squared: {model.R_squared}')
-
-
-    # # Create MLP model
-    # model = mlp.MLP(lr=1e-5, activation = 'sigmoid', optimizer= 'mini-batch', hidden_layers=2, neurons_per_layer=[10, 20], batch_size=32, epochs = 100, classification=False)
-    
-
-    # # print('Shape of X_train', X_train.shape)
-    # # print('shape of y_train',y_train.shape)
-
-    # model.fit(X_train, y_train)
-
-    # # Log your scores - loss (Mean Squared Error) on the validation set using W&B.
-    # # Report metrics: MSE, RMSE, R-squared.
-    # # Tune your model on various hyperparameters, such as learning rate, activation
-    # # functions, optimizers, and hidden layer neurons.
-    # # 1. Plot the trend of loss values (MSE) with change in these hyperparameters
-    # # using W&B. (5)
-    # # 2. Generate a table listing all the hyperparameters tested and their corresponding
-    # # metrics mentioned above. (5)
-    # # 3. Report the parameters for the best model that you get (for the various
-    # # values you trained the model on).
-    # wandb.init(project='housing-regression',config={"learning rate " : 1e-5,
-    #                                                 "epochs": 100,
-    #                                                 "hidden_layers": 2,
-    #                                                 "neurons_per_layer": [10, 20],
-    #                                                 "batch_size": 32}, name='housing-regression')
-    # # wandb.log({'loss': model.loss})
-
-
-    # wandb.log({'MSE': model.cost_fn, })
-    # # wandb.log({'RMSE': model.RMSE})
-    # # wandb.log({'R-squared': model.R_squared})
-    # # wandb.finish()
-
+    # Log all charts to wandb
+    wandb.init(project='housing-regression', name='hyperparameter_tuning_results')
+    wandb.log({
+        "Learning Rate Tuning": wandb.Image(lr_chart),
+        "Activation Function Tuning": wandb.Image(act_chart),
+        "Optimizer Tuning": wandb.Image(opt_chart),
+        "Network Architecture Tuning": wandb.Image(arch_chart)
+    })
+    wandb.finish()
 tune_mlp_for_regression(train, test)
 
 

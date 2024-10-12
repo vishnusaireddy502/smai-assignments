@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\3.py", line 210, in <module>
+    tune_mlp_for_regression(train, test)
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\3.py", line 206, in tune_mlp_for_regression
+    "Hidden Layers Tuning": wandb.Image(hl_chart),
+                                        ^^^^^^^^
+NameError: name 'hl_chart' is not defined. Did you mean: 'lr_chart'?
