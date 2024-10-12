@@ -25,3 +25,14 @@ No non null values in the data which means there is no missing values so no need
 ## 2.4
  Final scores are:
 - F1: 0.6331877728754878 Precision: 0.6331877729254878 Recall: 0.6331877729254878 Accuracy: 0.8777292576418575
+
+
+
+
+
+
+## 3
+### 3.1
+ #### 3.1.1
+ #### 3.1.4 
+ -![alt text](Figures/3/1/4/image.png)

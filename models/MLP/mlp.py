@@ -237,9 +237,10 @@ class MLP:
                     #     min = self.cost_fn(X_batch, y_batch)
                     # if self.cost_fn(X_batch, y_batch) > max:
                     #     max = self.cost_fn(X_batch, y_batch)
-                    print(f'Epoch: {epoch} Loss: {self.cost_fn(X_batch, y_batch)}')
+                    
                     if plot:
                         self.costs.append(self.cost_fn(X_batch, y_batch))
+                print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)}')
             # print(f'Min: {min} Max: {max}')
 
         elif self.optimizer == 'batch':
