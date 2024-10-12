@@ -1,0 +1,50 @@
+wandb_version: 1
+
+learning_rate:
+  desc: null
+  value: 1.0e-05
+activation:
+  desc: null
+  value: relu
+optimizer:
+  desc: null
+  value: batch
+hidden_layers:
+  desc: null
+  value: 3
+neurons_per_layer:
+  desc: null
+  value:
+  - 10
+  - 20
+  - 30
+batch_size:
+  desc: null
+  value: 32
+epochs:
+  desc: null
+  value: 100
+_wandb:
+  desc: null
+  value:
+    python_version: 3.12.4
+    cli_version: 0.17.7
+    is_jupyter_run: false
+    is_kaggle_kernel: false
+    start_time: 1728742257
+    t:
+      1:
+      - 55
+      2:
+      - 55
+      3:
+      - 2
+      - 13
+      - 16
+      - 23
+      4: 3.12.4
+      5: 0.17.7
+      8:
+      - 3
+      - 5
+      13: windows-amd64

@@ -1,0 +1,29 @@
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_setup.py:_flush():76] Current SDK version is 0.17.7
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_setup.py:_flush():76] Configure stats pid to 11160
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_setup.py:_flush():76] Loading settings from C:\Users\91949\.config\wandb\settings
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_setup.py:_flush():76] Loading settings from C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\settings
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_setup.py:_flush():76] Loading settings from environment variables: {}
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_setup.py:_flush():76] Applying setup settings: {'_disable_service': False}
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_setup.py:_flush():76] Inferring run settings from compute environment: {'program_relpath': 'assignments\\3\\3.py', 'program_abspath': 'c:\\harddrivebackup\\IIITH\\5th sem\\SMAI\\Assignments\\smai-m24-assignments-vishnusaireddy502\\assignments\\3\\3.py', 'program': 'c:\\harddrivebackup\\IIITH\\5th sem\\SMAI\\Assignments\\smai-m24-assignments-vishnusaireddy502\\assignments\\3\\3.py'}
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_setup.py:_flush():76] Applying login settings: {}
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_init.py:_log_setup():524] Logging user logs to C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241012_191231-1hdvaahv\logs\debug.log
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_init.py:_log_setup():525] Logging internal logs to C:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\wandb\run-20241012_191231-1hdvaahv\logs\debug-internal.log
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_init.py:init():607] calling init triggers
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_init.py:init():614] wandb.init called with sweep_config: {}
+config: {}
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_init.py:init():657] starting backend
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [wandb_init.py:init():661] setting up manager
+2024-10-12 19:12:31,219 INFO    MainThread:11160 [backend.py:_multiprocessing_setup():105] multiprocessing start_methods=spawn, using: spawn
+2024-10-12 19:12:31,237 INFO    MainThread:11160 [wandb_init.py:init():669] backend started and connected
+2024-10-12 19:12:31,242 INFO    MainThread:11160 [wandb_init.py:init():764] updated telemetry
+2024-10-12 19:12:31,288 INFO    MainThread:11160 [wandb_init.py:init():797] communicating run to backend with 90.0 second timeout
+2024-10-12 19:12:31,987 ERROR   MainThread:11160 [wandb_init.py:init():823] encountered error: It appears that you do not have permission to access the requested resource. Please reach out to the project owner to grant you access. If you have the correct permissions, verify that there are no issues with your networking setup.(Error 403: Forbidden)
+2024-10-12 19:12:31,987 ERROR   MainThread:11160 [wandb_init.py:init():1235] error in wandb.init()
+Traceback (most recent call last):
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\wandb_init.py", line 1225, in init
+    return wi.init()
+           ^^^^^^^^^
+  File "C:\Users\91949\AppData\Local\Programs\Python\Python312\Lib\site-packages\wandb\sdk\wandb_init.py", line 829, in init
+    raise error
+wandb.errors.CommError: It appears that you do not have permission to access the requested resource. Please reach out to the project owner to grant you access. If you have the correct permissions, verify that there are no issues with your networking setup.(Error 403: Forbidden)
+2024-10-12 19:12:33,570 WARNING MsgRouterThr:11160 [router.py:message_loop():77] message_loop has been closed

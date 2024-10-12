@@ -200,6 +200,13 @@ class MLP:
         # print("type of self.forward", type(self.forward(X)))
         # print("type of y", type(y))
         return np.longdouble(np.sum(self.forward(X) - y) ** 2)
+    def RMSE(self, X, y):
+        return np.sqrt(np.mean((self.forward(X) - y) ** 2))
+
+    def R_squared(self, X, y):
+        y_pred = self.forward(X)
+        y_mean = np.mean(y)
+        return 1 - np.sum((y - y_pred) ** 2)/np.sum((y - y_mean) ** 2)
         
 
     def predict(self, X):
@@ -240,7 +247,7 @@ class MLP:
                     
                     if plot:
                         self.costs.append(self.cost_fn(X_batch, y_batch))
-                print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)}')
+                print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)/X.shape[0]}')
             # print(f'Min: {min} Max: {max}')
 
         elif self.optimizer == 'batch':
@@ -251,7 +258,7 @@ class MLP:
                     self.model[i] -= self.lr * self.dJdW[i]
                 if plot:
                     self.costs.append(self.cost_fn(X, y))
-                print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)}')
+                print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)/X.shape[0]}')
 
         elif self.optimizer == 'sgd':
             for epoch in range(self.epochs):
@@ -269,7 +276,7 @@ class MLP:
 
                     if plot:
                         self.costs.append(self.cost_fn(X_single, y_single))
-                print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)}')
+                print(f'Epoch: {epoch} Loss: {self.cost_fn(X, y)/X.shape[0]}')
         if plot:
             plt.plot(np.arange(len(self.costs)),self.costs)
             plt.xlabel('Epochs')

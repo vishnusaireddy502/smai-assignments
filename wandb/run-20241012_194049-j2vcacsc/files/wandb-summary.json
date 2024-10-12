@@ -1,0 +1,1 @@
+{"MSE": "models.MLP.mlp.MLP.cost_fn", "RMSE": "models.MLP.mlp.MLP.RMSE", "R-squared": "models.MLP.mlp.MLP.R_squared", "_timestamp": 1728742252.0418744, "_runtime": 2.558903455734253, "_step": 0, "_wandb": {"runtime": 1}}

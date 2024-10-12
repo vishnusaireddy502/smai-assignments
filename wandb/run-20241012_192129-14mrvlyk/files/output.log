@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\3.py", line 147, in <module>
+    tune_mlp_for_regression(train, test)
+  File "c:\harddrivebackup\IIITH\5th sem\SMAI\Assignments\smai-m24-assignments-vishnusaireddy502\assignments\3\3.py", line 140, in tune_mlp_for_regression
+    wandb.log({'MSE': model.MSE})
+                      ^^^^^^^^^
+AttributeError: 'MLP' object has no attribute 'MSE'
