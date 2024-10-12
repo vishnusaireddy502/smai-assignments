@@ -1,0 +1,1 @@
+{"Best Hyperparameters": {"learning_rate": 0.001, "activation": "tanh", "optimizer": "sgd", "neurons_per_layer": [10, 20]}, "Best MSE": 23.29650980341139, "_timestamp": 1728746347.8974848, "_runtime": 1.9292888641357422, "_step": 0, "_wandb": {"runtime": 1}}

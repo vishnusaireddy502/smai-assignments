@@ -36,3 +36,12 @@ No non null values in the data which means there is no missing values so no need
  #### 3.1.1
  #### 3.1.4 
  -![alt text](Figures/3/1/4/image.png)
+ ## 3.3
+ - best hyperametres:-
+- Best Hyperparameters based on MSE: {'learning_rate': 0.001, 'activation': 'tanh', 'optimizer': 'sgd', 'neurons_per_layer': [10, 20]}
+
+- link for plots:-https://wandb.ai/vishnusaireddy502-iiit-hyderabad/housing-regression/runs/png4w7ik?nw=nwuservishnusaireddy502
+
+## 3.4
+ output:- 
+MSE: 50.70919789901995

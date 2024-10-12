@@ -195,6 +195,14 @@ class MLP:
 
         else:
             return z
+    def bce_loss(self, X, y):
+        y_pred = self.forward(X)
+        return -np.mean(y * np.log(y_pred) + (1 - y) * np.log(1 - y_pred))
+
+    def mse_loss(self, X, y):
+        y_pred = self.forward(X)
+        r = np.mean((y - y_pred) ** 2)
+        return r.reshape(-1, 1)
 
     def cost_fn(self, X, y):
         # print("type of self.forward", type(self.forward(X)))
