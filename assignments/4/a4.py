@@ -5,15 +5,18 @@ import os
 import sys
 import re
 from PIL import Image
-
-
+from torch.utils.data import Dataset, DataLoader
 sys.path.append(os.path.dirname(os.path.abspath(__file__)) + '/../..')
 
+
 def loader_for_no_digits(path_to_data = r'data/external/double_mnist', train  = True):
-    labels = []
-    images = []
-    if train == True:
-        path_to_data = path_to_data + r'\train'
+
+    labels = {'train':[], 'test':[], 'val':[]}
+    images = {'train':[], 'test':[], 'val':[]}
+    intital_path = path_to_data
+
+    for train_val_test in ['train', 'val', 'test']:
+        path_to_data = os.path.join(intital_path,train_val_test)
 
         for folder in os.listdir(path_to_data):
             folder_path = os.path.join(path_to_data, folder)
@@ -24,25 +27,65 @@ def loader_for_no_digits(path_to_data = r'data/external/double_mnist', train  = 
 
             for file in os.listdir(folder_path):
                 file_path = os.path.join(folder_path, file)
-                labels.append(label)
-                images.append(np.array(Image.open(file_path).convert('L')))
+                labels[train_val_test].append(label)
+                images[train_val_test].append(np.array(Image.open(file_path).convert('L')))
     return labels, images
 
 
 
-    # for (root, directories, file_name) in os.walk(path_to_data):
-    #     # print(root)
-    #     # print(directories)
-    #     if re.match("^[0-9]", os.path.basename(root)) :
-    #         label =  len(os.path.basename(root))
 
-    #         print(root)
-    #         print('len:', len(os.path.basename(root)))
-    #         print("------------------------------------------")
-    #         print()
+class MultiMNISTDataset(Dataset):
+    
+    def __init__(self, images, labels):
 
+        self.images = images
+        self.labels = labels
+
+
+    def __len__(self):
+
+        return len(self.images)
+
+
+    def __getitem__(self, idx):
+
+        image = self.images[idx]
+        label = self.labels[idx]
+        
+        return image, label
+
+class CNN(torch.nn.Module):
+    def __init__(self, task = 'regression'):
+
+
+
+#Loadibng the data
 labels, images = loader_for_no_digits()
 
-print(1 in images[0])
-print(labels[0])
+# Organize the data into a DataLoader
+
+#train
+train_data_images = images['train']
+train_data_labels = labels['train']
+train_dataset = MultiMNISTDataset(train_data_images, train_data_labels)
+train_data_loader = torch.utils.data.DataLoader(train_dataset, batch_size=32, shuffle=False)
+
+#Test
+test_data_images = images['test']
+test_data_labels = labels['test']
+test_dataset = MultiMNISTDataset(test_data_images, test_data_labels)
+test_data_loader = torch.utils.data.DataLoader(test_dataset, batch_size=32, shuffle=False)
+
+#val
+val_data_images = images['val']
+val_data_labels = labels['val']
+val_dataset = MultiMNISTDataset(val_data_images, val_data_labels)
+val_data_loader = torch.utils.data.DataLoader(val_dataset, batch_size=32, shuffle=False)
+
+# Create an iterator for the data
+iterator_of_test_data = iter(test_data_loader)
+iterator_of_train_data = iter(train_data_loader)
+iterator_of_val_data = iter(val_data_loader)
+
+
     
