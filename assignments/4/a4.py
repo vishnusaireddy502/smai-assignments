@@ -54,9 +54,19 @@ class MultiMNISTDataset(Dataset):
         
         return image, label
 
-class CNN(torch.nn.Module):
-    def __init__(self, task = 'regression'):
+# class CNN(torch.nn.Module):
+#     def __init__(self, task = 'regression', activation = 'relu', no_of_cnn = 1, lr = 0.001, droup_out_rate):
+#         super().__init__()
+#         self.conv1 = torch.nn.Conv2d(1, 2, 5, 2)
+#         # self.maxpool = torch.nn.MaxPool2d(2)
+#         self.Linear = torch.nn.Linear(in_features= 59, 1)
 
+
+#     def forward(self, X, Y):
+#         return self.Linear(self.conv1(X))
+
+
+import models.CNN.cnn as cnn
 
 
 #Loadibng the data
@@ -88,4 +98,4 @@ iterator_of_train_data = iter(train_data_loader)
 iterator_of_val_data = iter(val_data_loader)
 
 
-    
+
